@@ -126,7 +126,7 @@ class ProjectCard {
     // optional: shift the 16:10 crop window for thumbnails with a different aspect ratio
     const imgStyle = imagePosition ? ` style="object-position: ${imagePosition}"` : "";
     const tagHtml = tags.map((t) => `<span class="mini-tag">${t}</span>`).join("");
-    const badgeHtml = badge ? `<span class="thesis-badge">${badge}</span>` : "";
+    const badgeHtml = badge ? `<div class="wi-badge"><span class="thesis-badge">${badge}</span></div>` : "";
     const dateHtml = date ? `<span class="wi-date">${date}</span>` : "";
 
     let repoLink;

@@ -393,6 +393,11 @@ a {
   white-space: nowrap;
   flex: none;
 }
+/* own line under the title; the badge inside is sized to its text */
+.wi-badge {
+  display: flex;
+  margin-bottom: 8px;
+}
 .thesis-badge {
   font-family: "JetBrains Mono", monospace;
   font-size: 9.5px;
@@ -405,9 +410,6 @@ a {
   border-radius: 4px;
   white-space: nowrap;
   flex: none;
-  /* own line under the title, left-aligned (not stretched by the column flex body) */
-  align-self: flex-start;
-  margin-bottom: 8px;
 }
 .work-item .desc {
   font-size: 12.5px;
