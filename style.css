@@ -385,19 +385,13 @@ a {
 .wi-title-row h4 {
   margin-bottom: 0;
 }
-.wi-meta {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 6px;
-  flex: none;
-}
 .wi-date {
   font-family: "JetBrains Mono", monospace;
   font-size: 11px;
   letter-spacing: 0.02em;
   color: var(--text-soft);
   white-space: nowrap;
+  flex: none;
 }
 .thesis-badge {
   font-family: "JetBrains Mono", monospace;
@@ -411,6 +405,9 @@ a {
   border-radius: 4px;
   white-space: nowrap;
   flex: none;
+  /* own line under the title, left-aligned (not stretched by the column flex body) */
+  align-self: flex-start;
+  margin-bottom: 8px;
 }
 .work-item .desc {
   font-size: 12.5px;

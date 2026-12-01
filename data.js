@@ -46,7 +46,7 @@ const portfolioData = {
       imagePosition: "center 25%",
       alt: "Vanguard CKC app interface",
       desc: "Android application for Student and Guardian views within the Vanguard CKC safety ecosystem — featuring live GPS tracking, SAFE RIDE QR transport verification, and lock-screen SOS response.",
-      tags: ["Flutter", "Dart", "Firebase Auth", "Cloud Firestore", "Cloud Storage", "Cloud Messaging", "Cloud Functions"],
+      tags: ["Flutter", "Dart", "Firebase"],
       isPrivateRepo: true,
     },
     {

@@ -128,8 +128,6 @@ class ProjectCard {
     const tagHtml = tags.map((t) => `<span class="mini-tag">${t}</span>`).join("");
     const badgeHtml = badge ? `<span class="thesis-badge">${badge}</span>` : "";
     const dateHtml = date ? `<span class="wi-date">${date}</span>` : "";
-    // date sits at the top-right of the card, with the badge (if any) stacked under it
-    const metaHtml = dateHtml || badgeHtml ? `<div class="wi-meta">${dateHtml}${badgeHtml}</div>` : "";
 
     let repoLink;
     if (isPrivateRepo) {
@@ -149,7 +147,8 @@ class ProjectCard {
       <div class="work-item">
         <div class="thumb"><img src="${image}" alt="${alt}"${imgStyle}></div>
         <div class="wi-body">
-          <div class="wi-title-row"><h4>${title}</h4>${metaHtml}</div>
+          <div class="wi-title-row"><h4>${title}</h4>${dateHtml}</div>
+          ${badgeHtml}
           <div class="desc">${desc}</div>
           <div class="tag-stack">${tagHtml}</div>
           ${linksHtml}
