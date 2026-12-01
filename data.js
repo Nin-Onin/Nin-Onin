@@ -3,16 +3,16 @@ const portfolioData = {
   profile: {
     name: "Niño Austria",
     photo: "assets/profile.jpg",
-    location: "Caloocan City, Metro Manila, Philippines",
-    roles: "AI/MACHINE LEARNING ENGINEER · SOFTWARE ENGINEER",
+    location: "Tanza, Cavite, Philippines",
+    roles: "SOFTWARE DEVELOPER · AI/MACHINE LEARNING ENGINEER",
     resumeUrl: "assets/Austria_Resume.pdf",
     email: "oninaustria100@gmail.com",
     phone: "+63 938 364 0190",
   },
 
- about: [
-    "Computer Science graduate with experience of Software Engineering and applying ML/DL algorithms to build models and develop intelligent systems that solve real-world problems. Driven to expand my technical expertise and contribute meaningfully within a collaborative development team.",
-    "I enjoy working across the full model development pipeline — from raw dataset collection, data cleaning, and feature extraction, to training and optimizing ML/DL algorithms, through to evaluation. I am currently seeking opportunities as a <strong>Junior AI/ML Engineer / Software Engineer</strong>, where I can apply my analytical and technical skills to develop data-driven solutions, gain hands-on industry experience, and contribute to innovative projects.",
+  about: [
+    "Computer Science graduate specializing in Software Development and AI/Machine Learning Engineering, with hands-on experience building end-to-end applications and deploying intelligent systems that solve real-world problems. I bridge the gap between model research and production software, turning data-driven concepts into reliable, user-facing products.",
+    "My work spans the full lifecycle — from raw dataset collection, cleaning, and feature extraction to training, optimizing, and evaluating ML/DL models, and integrating them into scalable web and mobile applications. I am currently seeking opportunities as a <strong>Software Developer</strong> or <strong>AI/ML Engineer</strong> where I can engineer robust software, build practical AI solutions, and contribute to a collaborative development team.",
   ],
 
   education: {
@@ -25,22 +25,34 @@ const portfolioData = {
   },
 
   techStack: [
-    { label: "Languages", items: ["C", "C++", "Python", "C#", "PHP", "Dart", "HTML", "CSS"] },
+    { label: "Languages", items: ["Python", "C", "C++", "C#", "PHP", "Dart"] },
     {
       label: "Frameworks &amp; Libraries",
       items: ["Laravel", "Flutter", "Tailwind CSS", "TensorFlow", "Keras", "OpenCV", "NumPy", "Matplotlib", "Scikit-Learn"],
     },
-    { label: "Database", items: ["MySQL", "SQLite"] },
+    { label: "Database", items: ["MySQL", "SQLite", "Firebase"] },
     { label: "Tools &amp; Platforms", items: ["Git & GitHub", "Figma", "VS Code", "Jupyter Notebook", "Google Colab"] },
     { label: "AI &amp; ML", items: ["Deep Learning", "Machine Learning", "Image Processing", "Extract Transform Load (ETL)"] },
     { label: "Concepts", items: ["SDLC", "MVC Architecture", "Object-Oriented Programming"] },
-    { label: "AI-Assisted Tools", items: ["Claude", "ChatGPT", "Gemini"] },
+    { label: "AI-Assisted Tools", items: ["Claude Code", "ChatGPT", "Gemini"] },
   ],
 
+  // Listed newest first. `date` renders at the top-right of each project card.
   work: [
+    {
+      title: "Vanguard CKC",
+      date: "Oct 2026 – Nov 2026",
+      image: "assets/VanguardCKC_thumbnail.jpg",
+      imagePosition: "center 25%",
+      alt: "Vanguard CKC app interface",
+      desc: "Android application for Student and Guardian views within the Vanguard CKC safety ecosystem — featuring live GPS tracking, SAFE RIDE QR transport verification, and lock-screen SOS response.",
+      tags: ["Flutter", "Dart", "Firebase Auth", "Cloud Firestore", "Cloud Storage", "Cloud Messaging", "Cloud Functions"],
+      isPrivateRepo: true,
+    },
     {
       title: "PhytoScan",
       badge: "Undergraduate Thesis",
+      date: "Dec 2025 – May 2026",
       image: "assets/phytoscan.png",
       alt: "PhytoScan app interface",
       desc: "Phytoplasma disease recognition for cassava — offline Android application.",
@@ -49,24 +61,35 @@ const portfolioData = {
       paperUrl: "https://drive.google.com/file/d/1oqo31XbOFRDcjoHEuZBLGNElOg3wckOD/view?usp=sharing",
       appUrl: "https://github.com/Nin-Onin/PhytoScan/releases/download/v1.0.0/app-release.apk",
     },
-    
-    {
-      title: "GymGenius",
-      image: "assets/gymgenius.jpg",
-      alt: "GymGenius desktop app interface",
-      desc: "Desktop gym management system — automate membership registration, scheduling, payment processing, equipment management, and customer and gym staff database management.",
-      tags: ["C#", ".NET Framework", "SQLite", "Figma"],
-      paperUrl: "https://drive.google.com/file/d/1C4VZLt5vF0qLtCVDgMUcaXwtIPXNMykR/view?usp=sharing",
-      repoUrl: "https://github.com/Nin-Onin/GymGenius",
-    },
     {
       title: "Phytoplasma Cassava Dataset",
+      date: "Dec 2025",
       image: "assets/dataset.png",
       alt: "Phytoplasma cassava dataset sample grid",
       desc: "Expert-validated, raw image dataset of healthy and infected leaves. Images were collected at Visayas State University Germplasm Collection, Baybay City, Leyte, under controlled and uncontrolled environments.",
       tags: ["Expert-Validated"],
       repoUrl: "https://kaggle.com/datasets/5ff69c3ca9c90434d89a545729e901cfcfd73bb4a15279fd82509b2a171977e3",
       isKaggle: true,
+    },
+    {
+      title: "islakonek",
+      date: "Jun 2024 – Aug 2024",
+      image: "assets/islakonek_thumbnail.jpg",
+      imagePosition: "center 25%",
+      alt: "islakonek web app dashboard",
+      desc: "Web-based contact management system meticulously crafted using the PHP Laravel framework, along with modern CSS frameworks and MySQL as the database.",
+      tags: ["Laravel", "PHP", "Blaze", "Tailwind CSS", "MySQL"],
+      repoUrl: "https://github.com/Nin-Onin/islakonek",
+    },
+    {
+      title: "GymGenius",
+      date: "Jan 2023 – May 2023",
+      image: "assets/gymgenius.jpg",
+      alt: "GymGenius desktop app interface",
+      desc: "Desktop gym management system — automate membership registration, scheduling, payment processing, equipment management, and customer and gym staff database management.",
+      tags: ["C#", ".NET Framework", "SQLite", "Figma"],
+      paperUrl: "https://drive.google.com/file/d/1C4VZLt5vF0qLtCVDgMUcaXwtIPXNMykR/view?usp=sharing",
+      repoUrl: "https://github.com/Nin-Onin/GymGenius",
     },
   ],
 

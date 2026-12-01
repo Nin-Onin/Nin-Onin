@@ -377,13 +377,27 @@ a {
 }
 .wi-title-row {
   display: flex;
-  align-items: center;
+  align-items: baseline;
   justify-content: space-between;
-  gap: 8px;
+  gap: 12px;
   margin-bottom: 4px;
 }
 .wi-title-row h4 {
   margin-bottom: 0;
+}
+.wi-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+  flex: none;
+}
+.wi-date {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  letter-spacing: 0.02em;
+  color: var(--text-soft);
+  white-space: nowrap;
 }
 .thesis-badge {
   font-family: "JetBrains Mono", monospace;
@@ -433,6 +447,10 @@ a {
   font-family: "JetBrains Mono", monospace;
   font-size: 11.5px;
   color: var(--accent);
+}
+.work-item .repo-link.private {
+  color: var(--text-soft);
+  cursor: default;
 }
 
 .certs-card {

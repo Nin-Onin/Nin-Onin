@@ -53,7 +53,7 @@ class ProfileHeader {
             <div class="ph-location">${Icons.location}${location}</div>
             <div class="ph-roles">${roles}</div>
             <div class="ph-actions">
-              <a href="${resumeUrl}" target="_blank" class="btn-pill">${Icons.download}Download CV</a>
+              <a href="${resumeUrl}" target="_blank" class="btn-pill">${Icons.download}Resume</a>
               <a href="mailto:${email}" class="btn-pill outline">${Icons.mail}Send Email</a>
             </div>
           </div>
@@ -122,13 +122,23 @@ class TechStackCard {
 class ProjectCard {
   constructor(data) { this.data = data; }
   render() {
-    const { title, badge, image, alt, desc, tags, repoUrl, paperUrl, appUrl, isKaggle } = this.data;
+    const { title, badge, date, image, imagePosition, alt, desc, tags, repoUrl, paperUrl, appUrl, isKaggle, isPrivateRepo } = this.data;
+    // optional: shift the 16:10 crop window for thumbnails with a different aspect ratio
+    const imgStyle = imagePosition ? ` style="object-position: ${imagePosition}"` : "";
     const tagHtml = tags.map((t) => `<span class="mini-tag">${t}</span>`).join("");
     const badgeHtml = badge ? `<span class="thesis-badge">${badge}</span>` : "";
+    const dateHtml = date ? `<span class="wi-date">${date}</span>` : "";
+    // date sits at the top-right of the card, with the badge (if any) stacked under it
+    const metaHtml = dateHtml || badgeHtml ? `<div class="wi-meta">${dateHtml}${badgeHtml}</div>` : "";
 
-    const repoLink = isKaggle
-      ? `<a href="${repoUrl}" target="_blank" class="repo-link kaggle-badge"><img src="https://img.shields.io/badge/Kaggle-Download%20Dataset-20BEFF?style=flat&amp;logo=kaggle&amp;logoColor=white" alt="Download on Kaggle"></a>`
-      : `<a href="${repoUrl}" target="_blank" class="repo-link">View Repo 🔗</a>`;
+    let repoLink;
+    if (isPrivateRepo) {
+      repoLink = `<span class="repo-link private">Private Repo 🔒</span>`;
+    } else if (isKaggle) {
+      repoLink = `<a href="${repoUrl}" target="_blank" class="repo-link kaggle-badge"><img src="https://img.shields.io/badge/Kaggle-Download%20Dataset-20BEFF?style=flat&amp;logo=kaggle&amp;logoColor=white" alt="Download on Kaggle"></a>`;
+    } else {
+      repoLink = `<a href="${repoUrl}" target="_blank" class="repo-link">View Repo 🔗</a>`;
+    }
 
     const links = [repoLink];
     if (paperUrl) links.push(`<a href="${paperUrl}" target="_blank" class="repo-link">Full Paper 📄</a>`);
@@ -137,9 +147,9 @@ class ProjectCard {
 
     return `
       <div class="work-item">
-        <div class="thumb"><img src="${image}" alt="${alt}"></div>
+        <div class="thumb"><img src="${image}" alt="${alt}"${imgStyle}></div>
         <div class="wi-body">
-          <div class="wi-title-row"><h4>${title}</h4>${badgeHtml}</div>
+          <div class="wi-title-row"><h4>${title}</h4>${metaHtml}</div>
           <div class="desc">${desc}</div>
           <div class="tag-stack">${tagHtml}</div>
           ${linksHtml}
