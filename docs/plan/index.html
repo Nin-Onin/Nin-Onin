@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio Rebuild Plan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400..800&display=swap" rel="stylesheet">
+<style>
+/* VOICE   work: a design review for one reader who approves or changes each call
+   IDEA    a studio review board: the live hero pinned at the top, the spec below it as an annotated proof
+   PICTURE the working bubbles-and-light hero (dark, light, reduced motion, touch) beside its 360 px phone composition
+   COLOUR  the brand itself: night navy #0B1020, surface #121A33, ink #F1F5F9, yellow #FFC93C only on actions; light #F8FAFC, #FFFFFF, #0F172A
+   TYPE    Plus Jakarta Sans throughout, the proposed site face
+   LAYOUT  laptop: section links, title and ask, preview two-thirds with phone one-third; phone: title, preview, controls */
+:root{color-scheme:light dark;--bg:light-dark(#F8FAFC,#0B1020);--sf:light-dark(#FFFFFF,#121A33);--ink:light-dark(#0F172A,#F1F5F9);--mut:light-dark(#475569,#AAB4C8);--line:light-dark(#E2E8F0,#222B4A);--bd:light-dark(#7A8699,#6B7799);--fc:light-dark(#0F172A,#FFC93C);--lk:light-dark(#0F172A,#FFC93C);--err:light-dark(#B42318,#FF8A80);--ok:light-dark(#067647,#6CE9A6);--r:12px;--sh:0 1px 2px rgb(15 23 42/.06),0 8px 24px light-dark(rgb(15 23 42/.08),rgb(0 0 0/.35))}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none !important}
+html{scroll-padding-top:76px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip;overflow-wrap:break-word}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--lk);text-decoration-color:#FFC93C;text-decoration-thickness:2px;text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--fc);outline-offset:2px}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.band+.band{border-top:1px solid var(--line)}
+.wrap{max-width:1180px;margin-inline:auto}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.05;letter-spacing:-.02em;margin:0 0 12px;text-wrap:balance}
+h2{font-size:clamp(26px,3.4vw,36px);line-height:1.1;letter-spacing:-.02em;margin:0 0 10px;text-wrap:balance}
+h3{font-size:20px;line-height:1.3;margin:32px 0 8px}
+h4{font-size:18px;line-height:1.3;margin:0 0 6px}
+p,li{max-width:72ch}
+p{margin:0 0 12px}
+ul,ol{padding-left:20px;margin:0 0 12px}
+li{margin:4px 0}
+.lede{font-size:18px;color:var(--mut);max-width:66ch}
+.mut{color:var(--mut)}
+.sm{font-size:14px}
+.nw{white-space:nowrap}
+.toc{display:flex;gap:4px;overflow-x:auto;padding:8px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--bg)}
+.toc a{flex:none;padding:10px 12px;border-radius:10px;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px}
+.toc a:hover{background:var(--sf)}
+@media(min-width:900px){.toc{position:sticky;top:0;z-index:20}}
+.stage{display:grid;gap:24px;margin-top:24px}
+@media(min-width:1000px){.stage{grid-template-columns:minmax(0,1fr) 320px;align-items:start}}
+.pv,.scr{--pbg:#0B1020;--psf:#121A33;--pink:#F1F5F9;--pmut:#AAB4C8;--pbd:#6B7799;--pfc:#FFC93C;--pln:#222B4A;--pbg2:radial-gradient(70% 60% at 78% 22%,#18214a 0%,#0B1020 70%)}
+.pv[data-mode=light],.scr[data-mode=light]{--pbg:#F8FAFC;--psf:#FFFFFF;--pink:#0F172A;--pmut:#475569;--pbd:#7A8699;--pfc:#0F172A;--pln:#E2E8F0;--pbg2:radial-gradient(70% 60% at 78% 22%,#EEF1FF 0%,#F8FAFC 70%)}
+.pv{container-type:inline-size;position:relative;isolation:isolate;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:var(--pbg2);color:var(--pink)}
+.fx{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.mh{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 16px;min-height:64px;background:color-mix(in srgb,var(--pbg) 90%,transparent);border-bottom:1px solid var(--pln)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--pink);white-space:nowrap}
+.brand img{width:40px;height:40px;border-radius:10px}
+.nav{position:relative;display:flex;gap:2px}
+.nv{appearance:none;background:none;border:0;border-radius:8px;color:var(--pmut);font:600 13px/1 inherit;letter-spacing:.06em;text-transform:uppercase;padding:0 12px;min-height:44px;cursor:pointer}
+.nv[aria-current=true]{color:var(--pink);font-weight:800}
+.pv :focus-visible{outline:2px solid var(--pfc);outline-offset:2px}
+.bar{position:absolute;left:0;bottom:4px;height:2px;width:40px;background:#FFC93C;border-radius:2px;transition:transform .22s ease-out,width .22s ease-out}
+.acts{display:flex;align-items:center;gap:8px}
+.ic{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:var(--r);border:1px solid var(--pbd,var(--bd));background:transparent;color:var(--pink,var(--ink));cursor:pointer;flex:none}
+.ic svg{width:20px;height:20px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 20px;border-radius:var(--r);border:0;background:#FFC93C;color:#0F172A;font:700 16px/1 inherit;text-decoration:none;cursor:pointer;white-space:nowrap}
+.btn:hover{background:#F2B705}
+.btn svg{width:18px;height:18px}
+.menu{display:none}
+.hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.8fr);gap:28px;align-items:center;padding:40px 28px 92px}
+.hd{font-size:clamp(30px,5.6cqi,52px);font-weight:800;line-height:1.08;letter-spacing:-.02em;margin:0 0 14px;text-wrap:balance;color:var(--pink)}
+@supports (background-clip:text) or (-webkit-background-clip:text){.pv[data-mode=dark] .hd.tint{background:radial-gradient(300px circle at var(--lx,-500px) var(--ly,-500px),#FFE3A3 0,#FFE3A3 25%,var(--pink) 75%);-webkit-background-clip:text;background-clip:text;color:transparent}}
+.sup{font-size:17px;margin:0 0 20px;max-width:46ch}
+.ticks{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:8px;font-size:15px}
+.ticks li{display:flex;gap:10px;align-items:flex-start;margin:0}
+.ck{flex:none;display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#FFC93C;color:#0F172A;margin-top:2px}
+.ck svg{width:12px;height:12px}
+.pt{margin:0;text-align:center}
+.pt img{width:min(100%,300px);aspect-ratio:1;object-fit:cover;border-radius:20px;border:1px solid var(--pln);margin:0 auto 12px}
+.pt b{display:block;letter-spacing:.04em}
+.pt span{display:block;font-size:14px}
+.cl{position:absolute;right:14px;bottom:14px;display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--pink)}
+.pill{background:var(--psf);border:1px solid var(--pln);box-shadow:0 6px 20px rgb(0 0 0/.18);border-radius:999px;padding:10px 16px;font-size:14px;font-weight:600}
+.av{position:relative;width:48px;height:48px;flex:none}
+.av img{width:48px;height:48px;border-radius:50%;border:2px solid var(--psf)}
+.ai{position:absolute;right:-6px;bottom:-2px;background:#FFC93C;color:#0F172A;font:800 10px/1 inherit;padding:3px 4px;border-radius:5px}
+@container (max-width:760px){.nav,.acts .th{display:none}.menu{display:inline-grid}.mh{padding:8px 12px;gap:8px}.brand{gap:8px;font-size:15px}.brand img{width:36px;height:36px}.mh .btn{padding:0 14px}.hero{grid-template-columns:minmax(0,1fr);padding:24px 16px 96px}}
+@container (max-width:520px){.pill{display:none}}
+@container (max-width:350px){.brand span{display:none}}
+.ctl{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin-top:14px}
+.seg{display:inline-flex;border:1px solid var(--bd);border-radius:var(--r);overflow:hidden}
+.seg button,.tg{appearance:none;border:0;background:transparent;color:var(--ink);font:600 14px/1 inherit;min-height:44px;padding:0 14px;cursor:pointer}
+.seg button+button{border-left:1px solid var(--bd)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.tg{border:1px solid var(--bd);border-radius:var(--r)}
+.ro{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:8px;margin:14px 0 10px;font-size:14px}
+.ro div{background:var(--sf);border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+.ro dt{color:var(--mut)}
+.ro dd{margin:0;font-weight:700;font-variant-numeric:tabular-nums}
+.phone{display:none}
+@media(min-width:1000px){.phone{display:block}}
+.dev{--s:.8333;width:300px;height:533px;border-radius:34px;border:10px solid #1B2236;overflow:hidden;box-sizing:content-box;background:#0B1020}
+.scr{container-type:inline-size;position:relative;isolation:isolate;width:360px;height:640px;transform:scale(var(--s));transform-origin:0 0;background:var(--pbg2);color:var(--pink)}
+.scr .hd{font-size:36px}
+.scr .sup{font-size:16px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+th{font-size:14px;color:var(--mut);font-weight:700}
+td.n{font-weight:800;white-space:nowrap}
+td.r,th.r{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+@media(max-width:600px){table{font-size:14px}th,td{padding:8px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:block;border:0;padding:2px 0;text-align:left}.stack td::before{content:attr(data-l);display:block;font-size:13px;color:var(--mut);font-weight:700}.stack td.r{white-space:normal}.stack td.n::before,.kv td::before{display:inline;margin-right:.5em}.kv td:first-child{font-weight:700}.kv td:first-child::before{display:none}.dec tr{grid-template-columns:auto minmax(0,1fr);column-gap:10px}.stack.dec td::before{display:none}.dec td:nth-child(2){font-weight:700}.dec td:nth-child(3){grid-column:1/-1}}
+.sw{display:inline-block;width:18px;height:18px;border-radius:5px;border:1px solid var(--bd);vertical-align:-4px;margin-right:6px}
+.grid2,.grid3,.grid4{display:grid;gap:16px}
+@media(min-width:768px){.grid2,.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:900px){.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:1100px){.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.card{background:var(--sf);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);padding:20px}
+.card h3{font-size:18px;margin:0 0 6px}
+h3.first{margin-top:8px}
+.thumb{position:relative;aspect-ratio:16/10;overflow:hidden;border-radius:10px;margin:-8px -8px 14px;background:#0B1020}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.badge{position:absolute;left:10px;top:10px;background:#FFC93C;color:#0F172A;font:800 12px/1 inherit;letter-spacing:.04em;padding:6px 8px;border-radius:6px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0;padding:0;list-style:none}
+.tags li{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:2px 10px;margin:0}
+dl.cs{margin:0;display:grid;gap:10px}
+dl.cs dt{font-weight:700;font-size:14px;color:var(--mut)}
+dl.cs dd{margin:0}
+.steps{list-style:none;padding:0;display:grid;gap:14px}
+@media(min-width:760px){.steps{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.steps li{padding:16px;background:var(--sf);border:1px solid var(--line);border-radius:var(--r);margin:0}
+.steps b{display:flex;align-items:center;gap:10px;font-size:17px;margin-bottom:6px}
+.num{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#FFC93C;color:#0F172A;font-weight:800;flex:none}
+.price{font-size:22px;font-weight:800;margin:10px 0 2px}
+.price small{font-size:14px;font-weight:600;color:var(--mut)}
+.map{display:grid;gap:16px}
+@media(min-width:860px){.map{grid-template-columns:1.1fr 1fr 1fr}}
+.map ol,.map ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.map li{background:var(--sf);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:0}
+.map li b{display:block}
+.map li span{font-size:14px;color:var(--mut)}
+.ct{display:grid;gap:24px}
+@media(min-width:900px){.ct{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:start}}
+.marker{background:linear-gradient(transparent 10%,#FFC93C 10%,#FFC93C 90%,transparent 90%);color:#0F172A;padding:0 .15em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.chan{display:grid;gap:10px;margin:16px 0}
+.chan a,.chan div{display:block;padding:12px 14px;border:1px solid var(--line);border-radius:var(--r);background:var(--sf);color:var(--ink);text-decoration:none}
+.chan span{display:block;font-size:14px;color:var(--mut)}
+.frm{display:grid;gap:16px}
+.fld{display:grid;gap:6px}
+.fld label{font-weight:700;display:flex;align-items:center;gap:8px}
+.fld .num{width:22px;height:22px;font-size:12px}
+.hint{font-size:14px;color:var(--mut);margin:0}
+input,select{font:16px/1.4 inherit;color:var(--ink);background:var(--sf);border:1px solid var(--bd);border-radius:10px;min-height:48px;padding:10px 12px;width:100%}
+input[aria-invalid=true],select[aria-invalid=true]{border:2px solid var(--err)}
+.err{color:var(--err);font-size:14px;font-weight:600;margin:0}
+.err:empty{display:none}
+.two{display:grid;gap:16px}
+@media(min-width:560px){.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.okbox{border:2px solid var(--ok);border-radius:var(--r);padding:16px;background:var(--sf)}
+.chat{display:grid;gap:24px}
+@media(min-width:900px){.chat{grid-template-columns:380px minmax(0,1fr);align-items:start}}
+.cp{max-width:380px;min-height:560px;display:flex;flex-direction:column;background:var(--sf);border:1px solid var(--line);border-radius:18px;box-shadow:var(--sh);overflow:hidden}
+.cp header{display:flex;gap:10px;align-items:center;padding:12px 14px;border-bottom:1px solid var(--line)}
+.cp header img{width:40px;height:40px;border-radius:50%}
+.cp header b{display:block;line-height:1.3}
+.cp header span{font-size:13px;color:var(--mut)}
+.cp header .ic{margin-left:auto;--pbd:var(--bd);--pink:var(--ink)}
+.msgs{flex:1;padding:14px;display:grid;align-content:start;gap:10px}
+.bub{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-size:15px;max-width:32ch}
+.qr{display:flex;flex-wrap:wrap;gap:8px;padding:0 14px 12px}
+.qr span{border:1px solid var(--bd);border-radius:999px;padding:8px 12px;font-size:14px;font-weight:600}
+.cin{display:flex;gap:8px;align-items:center;padding:0 14px 10px}
+.cin span{flex:1;border:1px solid var(--bd);border-radius:999px;padding:12px 14px;color:var(--mut);font-size:15px}
+.disc{font-size:13px;color:var(--mut);padding:0 14px 14px;margin:0}
+figure{margin:20px 0}
+figcaption{font-size:14px;color:var(--mut);margin-top:8px;max-width:76ch}
+.diag svg{display:block;min-width:720px;width:100%;height:auto;color:var(--ink)}
+.diag text{font:13px "Plus Jakarta Sans",system-ui,sans-serif;fill:currentColor}
+.diag .b{font-weight:700}
+.diag .m{fill:var(--mut);font-size:12px}
+.tl{display:grid;gap:16px}
+@media(min-width:900px){.tl{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.kicker{font-weight:700;color:var(--mut);margin:0 0 4px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bar{transition:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-ck" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-ar" viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-th" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></symbol>
+<symbol id="i-mn" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+</svg>
+
+<nav class="toc" aria-label="Sections"><a href="#preview">Preview</a><a href="#decisions">Decisions</a><a href="#files">Your files</a><a href="#design">Design system</a><a href="#pages">Pages</a><a href="#leads">Leads</a><a href="#chatbot">Chatbot</a><a href="#tech">Tech and costs</a><a href="#timeline">Timeline</a></nav>
+
+<main>
+<header class="band" id="preview"><div class="wrap">
+<h1>Portfolio rebuild plan</h1>
+<p class="lede">Nothing is built yet. This page has a working preview of your new hero with the bubbles-and-light background, 24 decisions I need from you, what I found in your files, and the full plan. Reply with the numbers you want changed; I'll take the rest as approved and start with the case studies.</p>
+
+<div class="stage">
+<div>
+<div class="pv" id="pv" data-mode="dark">
+  <canvas class="fx" id="fx" aria-hidden="true"></canvas>
+  <div class="mh" data-guard>
+    <span class="brand"><img src="img/logo.webp" width="40" height="40" alt=""><span>Niño Austria</span></span>
+    <div class="nav" id="nav" role="group" aria-label="Preview navigation"><button class="nv" type="button" aria-current="true">Home</button><button class="nv" type="button">About</button><button class="nv" type="button">Works</button><button class="nv" type="button">Contact</button><span class="bar" id="bar" aria-hidden="true"></span></div>
+    <div class="acts"><button class="ic th" id="pv-th" type="button" aria-label="Switch preview to light mode"><svg aria-hidden="true"><use href="#i-th"/></svg></button><a class="btn" href="#form">Connect Me</a><button class="ic menu" type="button" aria-label="Menu (preview)"><svg aria-hidden="true"><use href="#i-mn"/></svg></button></div>
+  </div>
+  <div class="hero">
+    <div>
+      <p class="hd tint" id="hd" data-guard>I help small businesses and students get custom software, built end to end.</p>
+      <p class="sup" data-guard>I design and build web apps, mobile apps and practical AI tools that replace scattered spreadsheets and manual work.</p>
+      <a class="btn" href="#works" data-guard>See my work<svg aria-hidden="true"><use href="#i-ar"/></svg></a>
+      <ul class="ticks" data-guard>
+        <li><span class="ck"><svg aria-hidden="true"><use href="#i-ck"/></svg></span>A written quote, scope and timeline before I start</li>
+        <li><span class="ck"><svg aria-hidden="true"><use href="#i-ck"/></svg></span>You work with me, the developer: no account managers, no handoffs</li>
+        <li><span class="ck"><svg aria-hidden="true"><use href="#i-ck"/></svg></span>You see working progress at every milestone, then get full handover and support after launch</li>
+      </ul>
+    </div>
+    <div class="pt"><img src="img/profile.webp" width="300" height="300" alt="Niño Austria in a dark suit and tie"><div data-guard><b>NIÑO AUSTRIA</b><span>Freelance Software Developer (Web, Mobile, AI) · Philippines</span></div></div>
+  </div>
+  <a class="cl" href="#chatbot" aria-label="Niño's AI assistant (jumps to the chatbot plan)"><span class="pill" aria-hidden="true">Ask about my services</span><span class="av"><img src="img/avatar.webp" width="48" height="48" alt=""><span class="ai" aria-hidden="true">AI</span></span></a>
+</div>
+
+<div class="ctl" id="ctl">
+  <div class="seg" role="group" aria-label="Preview mode"><button type="button" data-set="mode" data-val="dark">Dark</button><button type="button" data-set="mode" data-val="light">Light</button></div>
+  <div class="seg" role="group" aria-label="Motion"><button type="button" data-set="motion" data-val="full">Full motion</button><button type="button" data-set="motion" data-val="reduced">Reduced motion</button></div>
+  <div class="seg" role="group" aria-label="Input"><button type="button" data-set="input" data-val="mouse">Mouse light</button><button type="button" data-set="input" data-val="touch">Touch drift</button></div>
+  <button type="button" class="tg" id="pause">Pause background</button>
+</div>
+<dl class="ro"><div><dt>Draw time per frame</dt><dd id="r-ms">measuring</dd></div><div><dt>Bubbles</dt><dd id="r-n">measuring</dd></div><div><dt>Pixel ratio</dt><dd id="r-dpr">measuring</dd></div><div><dt>Quality level</dt><dd id="r-q">measuring</dd></div></dl>
+<p class="sm mut">Move your pointer over the preview. The light eases after the pointer, nearby bubbles drift toward it and pick up a thin iridescent rim, and in dark mode the headline warms where the light passes. Near text the light dims and the bubbles fade. In a headless-browser test that swept the light across and around every text block (1,728 frames at two widths), the worst frame still left text at 7.7:1 or better in dark mode and 10.8:1 in light mode. Original Canvas 2D code, about 3 KB gzipped, against a budget of 40 KB and 4 ms a frame. If a frame takes longer than 4 ms for 1.5 seconds, a quarter of the bubbles drop out. Pause is remembered on your next visit, as it will be on the site.</p>
+</div>
+
+<aside class="phone" aria-labelledby="ph-cap">
+  <div class="dev"><div class="scr" id="scr" data-mode="dark" inert>
+    <canvas class="fx" id="fx2" aria-hidden="true"></canvas>
+    <div class="mh" data-guard><span class="brand"><img src="img/logo.webp" width="40" height="40" alt=""><span>Niño Austria</span></span><div class="acts"><span class="btn">Connect Me</span><span class="ic menu"><svg aria-hidden="true"><use href="#i-mn"/></svg></span></div></div>
+    <div class="hero"><div>
+      <p class="hd" data-guard>I help small businesses and students get custom software, built end to end.</p>
+      <p class="sup" data-guard>I design and build web apps, mobile apps and practical AI tools that replace scattered spreadsheets and manual work.</p>
+      <span class="btn" data-guard>See my work<svg aria-hidden="true"><use href="#i-ar"/></svg></span>
+      <ul class="ticks" data-guard><li><span class="ck"><svg aria-hidden="true"><use href="#i-ck"/></svg></span>A written quote, scope and timeline before I start</li></ul>
+    </div></div>
+  </div></div>
+  <p class="sm mut" id="ph-cap">A 360 × 640 phone, showing the static artwork that reduced-motion visitors get. The headline, supporting line and button all fit on the first screen; the ✓ lines and portrait follow.</p>
+</aside>
+</div>
+</div></header>
+
+<section class="band" id="decisions"><div class="wrap">
+<h2>24 decisions I need from you</h2>
+<p class="mut">Each row is my recommendation. Several settle conflicts I found beyond the ones in your brief. Reply with the numbers you want changed.</p>
+<div class="scroll"><table class="stack dec">
+<thead><tr><th>No.</th><th>Decision</th><th>My recommendation</th></tr></thead>
+<tbody>
+<tr><td class="n">1</td><td>Hero headline</td><td>Keep your rewrite: "I help small businesses and students get custom software, built end to end." "Service businesses" would leave out stores, your first audience.</td></tr>
+<tr><td class="n">2</td><td>"Progress bar line"</td><td>As in the preview: a 2px yellow line slides under the active link as visitors scroll or click; the footer nav does the same. The active link also turns bold, because yellow on white is only 1.5:1 and can't carry the state alone.</td></tr>
+<tr><td class="n">3</td><td>Contact section look</td><td>Use the reference's two columns, numbered questions and white form card, on the normal page background. Skip its all-yellow band, which would swallow your yellow button and the yellow marker headline.</td></tr>
+<tr><td class="n">4</td><td>"From" prices</td><td>One number per card: Portfolio ₱5,000 · Business website ₱30,000 · Custom software ₱50,000 · Capstone or thesis ₱25,000. Your drafts gave the portfolio a range and put business websites and custom software at the same price; custom software carries more scope and risk, so it should start higher.</td></tr>
+<tr><td class="n">5</td><td>Budget options</td><td>Under ₱10,000 · ₱10,000 to ₱30,000 · ₱30,000 to ₱50,000 · ₱50,000 and above · Not sure yet: help me decide. With your three tiers, a ₱5,000 portfolio lead and a ₱25,000 thesis lead land in the same bucket. Still one field; the form keeps its 5 rows.</td></tr>
+<tr><td class="n">6</td><td>Fees</td><td>Minimum project fee ₱2,000. Rush fee +25% when the deadline is under 2 weeks.</td></tr>
+<tr><td class="n">7</td><td>Currency</td><td>₱ on the site, plus one line under the packages: "Outside the Philippines? I quote in US dollars."</td></tr>
+<tr><td class="n">8</td><td>Payment terms</td><td>Under ₱30,000: 50% deposit, 50% before handover. ₱30,000 and up: 40% deposit, 30% at the midpoint milestone, 30% before handover. Two revision rounds per milestone; anything new becomes a written change request. Work pauses when a payment is 7 days late. You own the code once the final payment clears; I may show the project in my portfolio unless we agree otherwise. 30 days of bug fixes after launch. If I can't finish, you get everything built so far. GCash, Maya or bank transfer; Wise or PayPal from abroad.</td></tr>
+<tr><td class="n">9</td><td>Featured case studies</td><td>PhytoScan, Vanguard CKC and GymGenius: one each for AI and thesis buyers, mobile client work, and small-business systems. islakonek and the dataset stay as regular cards. None of your five projects looks like a tutorial clone, so there's no "Learning projects" group.</td></tr>
+<tr><td class="n">10</td><td>Vanguard CKC client</td><td>Name the school and show its crest only with its written OK; otherwise "a private high school" with the crest blurred. Screenshots show demo data only, since the users are minors.</td></tr>
+<tr><td class="n">11</td><td>Project images</td><td>Replace the AI-made covers with real screen captures in one consistent frame. Required for islakonek, whose cover shows invented figures and garbled text; please check the other three.</td></tr>
+<tr><td class="n">12</td><td>Phone number and résumé</td><td>Leave both off the new site. Messenger and email cover contact, and a résumé download reads as "job seeker" to clients.</td></tr>
+<tr><td class="n">13</td><td>Logo</td><td>Keep the N/A monogram, redrawn as a crisp SVG on a dark tile in both modes; the brushed-metal JPG blurs at 40px. An honest flag: "N/A" also reads as "not applicable". Your call.</td></tr>
+<tr><td class="n">14</td><td>Where leads go</td><td>An email to you, plus a free Notion board with columns New, Replied, Quoted, Deposit paid, In progress, Done. That board is your pipeline and your leads-per-budget report.</td></tr>
+<tr><td class="n">15</td><td>Domain</td><td>ninoaustria.com if it's free, at Cloudflare Registrar: about US$11 a year at cost, auto-renew and 2FA on. Cloudflare doesn't sell .ph.</td></tr>
+<tr><td class="n">16</td><td>Branded email</td><td>hello@ your domain. Mail arrives free in Gmail through Cloudflare Email Routing; you send as hello@ from Gmail through Resend's free SMTP. Your Gmail address stays only until that's live, stored as one config value.</td></tr>
+<tr><td class="n">17</td><td>Chatbot budget</td><td>A US$5 monthly cap, an alert at US$4, and automatic switch-off at the cap.</td></tr>
+<tr><td class="n">18</td><td>Chat transcripts</td><td>Not stored. Only counts: chats opened and hand-offs.</td></tr>
+<tr><td class="n">19</td><td>Keeping inquiries</td><td>24 months, then deleted; sooner on request.</td></tr>
+<tr><td class="n">20</td><td>Governing law</td><td>Philippine law. Disputes go first to a good-faith conversation, then to the courts of your province.</td></tr>
+<tr><td class="n">21</td><td>Certificates</td><td>Use the titles, issuers and dates printed on the certificates (table under Your files).</td></tr>
+<tr><td class="n">22</td><td>Old site</td><td>Move off Vercel: its free Hobby plan is for non-commercial personal use only. oninaustria.vercel.app redirects to the new domain for 6 months.</td></tr>
+<tr><td class="n">23</td><td>Extras from the reference video</td><td>Keep the light's easing, bubbles drifting toward the light and the warm headline tint (dark mode only). Skip the white-hot glow behind text. The reference light is blue-white; per your brief it becomes a warm white core with a yellow glow.</td></tr>
+<tr><td class="n">24</td><td>Chat launcher</td><td>Your photo with an "AI" tag instead of the reference's green "online" dot, which would tell visitors you're there in person. The typing prompt plays once, in under 5 seconds, then rests.</td></tr>
+</tbody></table></div>
+
+<h3>Inputs only you can give</h3>
+<ul>
+<li>3 to 6 raw screenshots per featured project, plus any screen recording.</li>
+<li>For each case study: the problem in the client's own words, the current status (in use? by how many people?), and permission to name the client.</li>
+<li>Confirm the links from your current site: linkedin.com/in/nin-austria, github.com/Nin-Onin, facebook.com/onen.austria, and m.me/onen.austria for Messenger.</li>
+<li>Two dates the certificates don't settle: AI Fluency prints no date, and QNLP's series ran September to November 2024 while your list says February 2025.</li>
+<li>Higher-resolution certificate files, if you have them.</li>
+<li>A real client testimonial, if a client will give one. None will be written for you.</li>
+<li>islakonek's tag "Blaze": did you mean Blade, Laravel's template engine?</li>
+<li>What the Gemini booking-card image is for, if anything.</li>
+</ul>
+</div></section>
+
+<section class="band" id="files"><div class="wrap">
+<h2>All 14 files you named are here and readable</h2>
+<p class="mut">I opened every one. The video I studied frame by frame, at one-second and quarter-second steps.</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>File</th><th>What it is</th><th>What it means for the build</th></tr></thead>
+<tbody>
+<tr><td>portfolio_logo.jpg</td><td>1007 × 615 JPG: brushed-metal N/A on black</td><td>The letters fill about 57% of the width. It needs a tight crop or an SVG redraw to work as a 40px tile.</td></tr>
+<tr><td>graduation_pic_1.png</td><td>928 × 1151, 1.25 MB: smiling, holding your cap</td><td>The chatbot avatar and the first About photo. It ships as about 40 KB of WebP.</td></tr>
+<tr><td>graduation_pic_2.png</td><td>920 × 1152, 1.31 MB: wearing your cap</td><td>The second About photo.</td></tr>
+<tr><td>backgroud_cursor_animation_example_1 to 3.png</td><td>About 1350 × 600 stills of one site, with the light in three places</td><td>A deep navy field of dark glass bubbles. A point light with a soft bloom brightens the bubbles near it.</td></tr>
+<tr><td>backgroud_cursor_animation_example_video.mp4</td><td>12.6 s, 1296 × 598, 30 fps</td><td>Adds what the stills can't show; see the list below. Where it differs from your text, the video wins.</td></tr>
+<tr><td>contact_inspiration_sample.png</td><td>982 × 531</td><td>A yellow band, two columns, four numbered questions, a white card and a dark send button. Decision 3 adapts it.</td></tr>
+<tr><td>portfolio_chatbot_sample-1 to 5.png</td><td>189 × 82 up to 325 × 493</td><td>A pill launcher with rotating prompts beside a photo avatar with a green dot, then a dark panel with quick replies and a disclaimer. Decision 24 adapts it.</td></tr>
+</tbody></table></div>
+
+<h3>What the video adds</h3>
+<ul>
+<li>The light trails the pointer with easing; it doesn't stick to it.</li>
+<li>Bubbles drift toward the light and gather into a lit cluster, then trail behind when it moves on.</li>
+<li>Bubbles near the light get iridescent rims in cyan, pink and gold; far bubbles stay dark glass.</li>
+<li>Headline and body text warm up where the light passes.</li>
+<li>Faint sparkles and a small flare below the light. I'm leaving both out to keep it calm.</li>
+</ul>
+
+<h3>Other files I checked</h3>
+<ul>
+<li><b>Project covers.</b> The islakonek cover shows invented figures (3,620 "total population", 148 contacts), garbled words such as "Songle figurns" and "direciry", and a 14 Nov 2026 date for a 2024 project. The GymGenius, PhytoScan and Vanguard CKC covers look like generated composites too. Under your own rules they can't stand in for real screenshots (decision 11).</li>
+<li><b>Gemini_Generated_Image_4bg6qo4bg6qo4bg6.jpg</b> is an AI-made booking card for "Tanza Apparttelle" (misspelled, with a fake barcode). It isn't in your brief, so it stays unused until you tell me what it's for.</li>
+<li><b>profile.jpg</b> (725 × 725) is the hero photo. <b>dataset.png</b> shows real leaf photos and can stay. <b>vsu_logo.png</b> has no place in the new layout.</li>
+<li><b>Austria_Resume.pdf</b> is where the case-study facts below come from. It lists your phone number and home town, which is part of why I'd keep it off the site (decision 12).</li>
+<li><b>Fonts.</b> Both suggested fonts keep ₱ outside their basic Latin file, and neither has → or ✓. I'll build one Plus Jakarta Sans file (Latin, Ñ, ñ and ₱, about 27 KB) and draw → and ✓ as tiny SVGs, so screen readers don't announce "right arrow".</li>
+</ul>
+
+<h3>Certificates, checked against what's printed</h3>
+<p class="mut">All 12 open. They're about 640px wide, so they'll look soft in a large lightbox. The DICT letter shows a staff member's email address; I'd crop that part out.</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>No.</th><th>Your list</th><th>Printed on the certificate</th><th>Use on the site</th></tr></thead>
+<tbody>
+<tr><td class="n">1</td><td>AI Fluency: Frameworks and Foundations · Anthropic · Jul 2026</td><td>"AI Fluency: Framework &amp; Foundations", Anthropic. No date.</td><td>AI Fluency: Framework &amp; Foundations · Anthropic · date from you</td></tr>
+<tr><td class="n">2</td><td>Machine Learning 101: Demystifying the Magic · Xaltius · Aug 2024</td><td>Certificate of attendance for a workshop held 28 Jul 2024, with a verification link</td><td>Same title · Xaltius · Jul 2024, plus a Verify link</td></tr>
+<tr><td class="n">3</td><td>Introduction to Quantum Natural Language Processing · Quantum Computing Society of the Philippines · Feb 2025</td><td>Completion of a lecture series held 7 Sep to 30 Nov 2024, with One Quantum Philippines. No issue date.</td><td>Same title and issuer · date from you</td></tr>
+<tr><td class="n">4</td><td>Intermediate Python · DataCamp · Sep 2024</td><td>Completed 8 Sep 2024</td><td>As listed</td></tr>
+<tr><td class="n">5</td><td>Fundamentals of Python Programming · Data Analytics Philippines · Apr 2025</td><td>Issued 5 Apr 2025</td><td>As listed</td></tr>
+<tr><td class="n">6</td><td>Querying Fundamentals: MySQL Essentials for Beginners · Data Analytics Philippines · Oct 2024</td><td>"Querying Fundamentals with MySQL Essentials For Beginners", 31 Oct 2024</td><td>Querying Fundamentals with MySQL Essentials for Beginners</td></tr>
+<tr><td class="n">7</td><td>DICT Diagnostic Exam · Department of Information and Communications Technology · Jun 2025</td><td>Diagnostic Examination (Programming) held 21 May 2025; the 16 Jun 2025 letter says you qualify for the ICT Proficiency Certification Exam</td><td>As listed. "Passer" is accurate.</td></tr>
+<tr><td class="n">8</td><td>2024 Handa Pilipinas Visayas League · Department of Science and Technology · Jul 2024</td><td>"2024 Handa Pilipinas: Visayas Leg", 24 to 26 Jul 2024, Cebu City</td><td>2024 Handa Pilipinas: Visayas Leg. "Leg" was right.</td></tr>
+<tr><td class="n">9</td><td>Fundamentals of Statistics: Microsoft Excel · Data Analytics Philippines · May 2025</td><td>"Fundamental of Statistics with Microsoft Excel", 5 May 2025</td><td>Fundamentals of Statistics with Microsoft Excel</td></tr>
+<tr><td class="n">10</td><td>Getting Grounded Analytics · Development Academy of the Philippines · Oct 2022</td><td>Honor certificate, "Getting Grounded on Analytics", 5 Oct 2022</td><td>Getting Grounded on Analytics</td></tr>
+<tr><td class="n">11</td><td>On-the-Job Training Course · CVISNet Foundation Inc. · Aug 2024</td><td>224 hours, 18 Jun to 2 Aug 2024</td><td>As listed, plus "224 hours"</td></tr>
+<tr><td class="n">12</td><td>LinkUP Day · Full Scale · Nov 2023</td><td>Issued by Visayas State University (DCST, CET) for "LinkUP Day with Full Scale (Career Talk)", 10 Nov 2023</td><td>LinkUP Day with Full Scale (Career Talk) · Visayas State University</td></tr>
+</tbody></table></div>
+</div></section>
+
+<section class="band" id="design"><div class="wrap">
+<h2>One neutral scale, one yellow, every pair measured</h2>
+<p class="mut">Ratios use the WCAG formula against the surface each colour sits on. Text needs 4.5:1; borders and focus rings need 3:1.</p>
+<div class="scroll"><table class="stack kv">
+<thead><tr><th>Role</th><th>Light</th><th>Dark</th><th class="r">Light ratio</th><th class="r">Dark ratio</th></tr></thead>
+<tbody>
+<tr><td>Background</td><td><span class="sw" style="background:#F8FAFC"></span>#F8FAFC</td><td><span class="sw" style="background:#0B1020"></span>#0B1020</td><td class="r">base</td><td class="r">base</td></tr>
+<tr><td>Surface (cards, form)</td><td><span class="sw" style="background:#FFFFFF"></span>#FFFFFF</td><td><span class="sw" style="background:#121A33"></span>#121A33</td><td class="r">base</td><td class="r">base</td></tr>
+<tr><td>Text</td><td><span class="sw" style="background:#0F172A"></span>#0F172A</td><td><span class="sw" style="background:#F1F5F9"></span>#F1F5F9</td><td class="r">17.9:1</td><td class="r">15.7:1</td></tr>
+<tr><td>Muted text</td><td><span class="sw" style="background:#475569"></span>#475569</td><td><span class="sw" style="background:#AAB4C8"></span>#AAB4C8</td><td class="r">7.6:1</td><td class="r">8.2:1</td></tr>
+<tr><td>Input and control borders</td><td><span class="sw" style="background:#7A8699"></span>#7A8699</td><td><span class="sw" style="background:#6B7799"></span>#6B7799</td><td class="r">3.7:1</td><td class="r">3.9:1</td></tr>
+<tr><td>Yellow button, dark label</td><td colspan="2"><span class="sw" style="background:#FFC93C"></span>#FFC93C with #0F172A text; #F2B705 on hover (9.8:1)</td><td class="r">11.6:1</td><td class="r">11.6:1</td></tr>
+<tr><td>Yellow as text or lines</td><td>Never on light grounds</td><td>Links, focus, progress line</td><td class="r">1.5:1</td><td class="r">11.2:1</td></tr>
+<tr><td>Focus ring, 2px with offset</td><td><span class="sw" style="background:#0F172A"></span>#0F172A</td><td><span class="sw" style="background:#FFC93C"></span>#FFC93C</td><td class="r">17.1:1</td><td class="r">11.2:1</td></tr>
+<tr><td>Error text</td><td><span class="sw" style="background:#B42318"></span>#B42318</td><td><span class="sw" style="background:#FF8A80"></span>#FF8A80</td><td class="r">6.6:1</td><td class="r">7.5:1</td></tr>
+<tr><td>Success text</td><td><span class="sw" style="background:#067647"></span>#067647</td><td><span class="sw" style="background:#6CE9A6"></span>#6CE9A6</td><td class="r">5.7:1</td><td class="r">11.3:1</td></tr>
+<tr><td>Headline tint near the light</td><td>None</td><td><span class="sw" style="background:#FFE3A3"></span>#FFE3A3</td><td class="r">none</td><td class="r">15.1:1</td></tr>
+</tbody></table></div>
+
+<div class="grid2" style="margin-top:20px">
+<div class="card">
+<h3>Type and layout</h3>
+<ul>
+<li>Plus Jakarta Sans variable, one self-hosted WOFF2 file, preloaded, font-display: swap. Manrope is the fallback choice; it's 2 KB smaller but tighter and cooler.</li>
+<li>Body 16px on phones and 18px on desktop, line height 1.6, about 65 characters a line. H1 fluid from 36 to 56px, H2 28 to 40px, H3 20 to 24px.</li>
+<li>8px spacing grid, content up to 1120px. Sections get 48 to 64px of padding on phones and 80 to 112px on desktop.</li>
+<li>One 12px radius, one 1px border, one soft shadow level, on every card, input and button.</li>
+<li>Over the moving background, text always uses the main text colour. Muted grey stays on solid cards: in the worst measured frame it would drop to about 4.6:1, too thin a margin.</li>
+<li>Motion runs 150 to 250 ms with ease-out. No parallax and no scroll-jacking; reduced motion turns it all off.</li>
+<li>The theme follows the visitor's system setting, otherwise dark. The choice is remembered, and a tiny inline script sets it before first paint, so the wrong theme never flashes.</li>
+</ul>
+</div>
+<div class="card">
+<h3>Components, in this page's current theme</h3>
+<p><a class="btn" href="#form">Send my project details<svg aria-hidden="true"><use href="#i-ar"/></svg></a></p>
+<p class="sm mut">The single CTA style: 48px tall, yellow fill, dark label. Every CTA on the site leads to the same form.</p>
+<p><button class="ic" type="button" style="--pbd:var(--bd);--pink:var(--ink)" aria-label="Example neutral control"><svg aria-hidden="true"><use href="#i-th"/></svg></button> <span class="sm mut">Neutral outline controls (View, Previous, Next, theme, chat) never compete with the CTA.</span></p>
+<p>A link in running text: <a href="#tech">how the site is hosted</a>. In light mode it's dark with a yellow underline; in dark mode, yellow.</p>
+<div class="fld"><label for="demo-in">Your name</label><input id="demo-in" autocomplete="off" aria-invalid="true" aria-describedby="demo-er" value=""><p class="err" id="demo-er">Add your name so I know who to reply to.</p></div>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="pages"><div class="wrap">
+<h2>One page, four sections, every CTA to one form</h2>
+<div class="map">
+<div><p class="kicker">The one page, in order</p><ol>
+<li><b>HOME · #home</b><span>Hero, proof strip, how I work, packages</span></li>
+<li><b>ABOUT · #about</b><span>Photo switcher, education, bio, tech stack, certificates</span></li>
+<li><b>WORKS · #works</b><span>Project cards, 2 columns from 768px up</span></li>
+<li><b>CONTACT · #contact</b><span>Message, channels, the form, FAQ</span></li>
+<li><b>Footer</b><span>Logo, nav with progress line, CTA, Privacy · Terms, ©, background pause</span></li>
+</ol></div>
+<div><p class="kicker">Other pages</p><ul>
+<li><b>/works/phytoscan</b><span>Case study</span></li>
+<li><b>/works/vanguard-ckc</b><span>Case study</span></li>
+<li><b>/works/gymgenius</b><span>Case study</span></li>
+<li><b>/privacy · /terms</b><span>Plain-language drafts for your reviewer</span></li>
+<li><b>404</b><span>Points back to the four sections</span></li>
+</ul></div>
+<div><p class="kicker">Calls to action</p><ul>
+<li><b>Connect Me</b><span>Header, always visible: the sticky contact button</span></li>
+<li><b>See my work →</b><span>Hero, scrolls to Works</span></li>
+<li><b>Ask about this package →</b><span>Preselects the project type with ?type=</span></li>
+<li><b>Tell me about your project →</b><span>After every case study and in the footer</span></li>
+<li><b>Send my project details →</b><span>Form submit, and the chatbot hand-off</span></li>
+</ul></div>
+</div>
+<p class="sm mut" style="margin-top:12px">Scrolling is smooth and allows for the sticky header, and it's instant under reduced motion. On a 360px phone the header keeps the logo, your name, Connect Me and a menu; the theme toggle moves into the menu. Every target is at least 44 × 44, and below 350px the name hides so the header never wraps.</p>
+
+<h3>Home: proof before pitch</h3>
+<p>Right under the hero, a proof strip shows three large screenshots with one-line results, each linking to its case study. The images below are your current covers, with the school's name and crest blurred on the Vanguard CKC one (decision 10); the site will use real captures (decision 11).</p>
+<div class="grid3">
+<div class="card"><div class="thumb"><img src="img/phytoscan.webp" width="720" height="486" alt="PhytoScan cover" loading="lazy"><span class="badge">UNDERGRADUATE THESIS</span></div><h4>PhytoScan</h4><p class="sm">Detects phytoplasma in cassava leaves offline, with 98.13% accuracy on the phone model.</p></div>
+<div class="card"><div class="thumb"><img src="img/vanguard.webp" width="720" height="460" alt="Vanguard CKC cover" loading="lazy"></div><h4>Vanguard CKC</h4><p class="sm">A student-safety app with live GPS, ride checks and SOS, backed by 1,190 automated tests.</p></div>
+<div class="card"><div class="thumb"><img src="img/gymgenius.webp" width="720" height="377" alt="GymGenius cover" loading="lazy"></div><h4>GymGenius</h4><p class="sm">Moves a gym's memberships, schedules, payments and equipment from paper into one desktop app.</p></div>
+</div>
+
+<p style="margin-top:24px"><b>How I work</b>: the 4-step graphic, one line each (draft copy).</p>
+<ol class="steps">
+<li><b><span class="num" aria-hidden="true">1</span>Talk</b>Tell me what you need. I reply within one working day with questions or a first estimate.</li>
+<li><b><span class="num" aria-hidden="true">2</span>Quote and deposit</b>You get a written quote, scope and timeline. A deposit books my time.</li>
+<li><b><span class="num" aria-hidden="true">3</span>Build in milestones</b>You see working progress at each milestone and pay as each one is approved.</li>
+<li><b><span class="num" aria-hidden="true">4</span>Handover and support</b>You get the code, accounts and a walkthrough, plus 30 days of bug fixes.</li>
+</ol>
+
+<p style="margin-top:24px"><b>Packages</b>, one card per buyer. Prices are drafts until you settle decisions 4 to 7.</p>
+<div class="grid4">
+<div class="card"><h4>Personal portfolio website</h4><p class="sm mut">For individuals who need a portfolio</p><p class="sm">A few mobile-first pages, basic SEO and help setting up your domain.</p><p class="sm">Typical timeline: 1 to 2 weeks</p><p class="price">₱5,000 <small>and up</small></p><a href="#form" data-type="portfolio">Ask about this package →</a></div>
+<div class="card"><h4>Business website</h4><p class="sm mut">For store and service owners</p><p class="sm">An inquiry form, basic SEO, maps and social links.</p><p class="sm">Typical timeline: 2 to 4 weeks</p><p class="price">₱30,000 <small>and up</small></p><a href="#form" data-type="website">Ask about this package →</a></div>
+<div class="card"><h4>Custom software</h4><p class="sm mut">For businesses run on spreadsheets</p><p class="sm">A web app, mobile app or AI tool (ordering, booking, inventory, dashboards, smart features), scoped in writing and built in milestones.</p><p class="sm">Typical timeline: 4 to 12 weeks</p><p class="price">₱50,000 <small>and up</small></p><a href="#form" data-type="system">Ask about this package →</a></div>
+<div class="card"><h4>Capstone and thesis systems</h4><p class="sm mut">For students with a fixed date</p><p class="sm">A working, documented system with a handover walkthrough, so you can explain and defend it.</p><p class="sm">Typical timeline: 1 month or more</p><p class="price">₱25,000 <small>and up</small></p><a href="#form" data-type="thesis">Ask about this package →</a></div>
+</div>
+<p class="sm" style="margin-top:12px">Minimum project fee ₱2,000 · Rush delivery (deadline under 2 weeks) +25% · Outside the Philippines? I quote in US dollars.</p>
+
+<h3>About</h3>
+<div class="grid2">
+<div>
+<p><b>Part 1, photos first on phones.</b> Your two graduation photos sit in a switcher. On desktop, hovering reveals an arrow, and each click slides to the next photo in 200 ms (instant under reduced motion). On touch screens, Previous and Next stay visible, and swipe and the arrow keys also work. A "1 of 2" label is announced politely to screen readers.</p>
+<p class="sm mut">Alt text: "Niño Austria in his Visayas State University toga, smiling and holding his graduation cap" and "Niño Austria in his toga and graduation cap".</p>
+<p>Under the photos: Visayas State University · BS in Computer Science · Baybay City, Leyte, then ✓ DICT Diagnostic Exam Passer.</p>
+<p><b>Bio</b>, your words plus one proof line: "I'm a Computer Science graduate specializing in software development and AI/machine learning engineering. I build end-to-end applications and deploy intelligent systems that solve real problems. My thesis put a leaf-disease model on an offline Android phone at 98.13% accuracy. I turn data-driven ideas into reliable, easy-to-use products, and you work with me directly from the first message to handover."</p>
+</div>
+<div>
+<p><b>Part 2: tech stack</b>, shown exactly as you listed it, each with a logo and a text label. No skill bars.</p>
+<ul class="sm">
+<li>Languages: Python, C, C++, C#, Java, PHP, Dart</li>
+<li>Databases: MySQL, SQLite, Firebase</li>
+<li>Frameworks: Laravel, Flutter, TensorFlow, Keras</li>
+<li>AI-assisted tools: Claude Code, ChatGPT, Gemini</li>
+</ul>
+<p class="sm mut">Logos are decorative, Simple Icons style with dark-mode variants. I'll check each brand's terms at build time; any logo I can't use cleanly becomes a neutral letter tile, since the label carries the meaning.</p>
+<p><b>Certificates</b>: one card at a time with title, issuer and date, a View button that opens an accessible lightbox, and Previous and Next under a "1 of 12" counter. No autoplay; swipe and the keyboard work. The order lives in one data file: AI and ML first, then programming and databases, recognized credentials, data analysis, and experience and events.</p>
+</div>
+</div>
+
+<h3 id="works">Works: three case studies, one template</h3>
+<p>Each card shows a large real screenshot (WebP, fixed 16:10 ratio), the name, a one-line result, my role, a live demo link and a case study link, with tech tags last. With 5 cards in two columns, the last one spans both columns as a wide card, so the grid leaves no hole. The three featured pages all follow one template: Problem · What I built · Result · My role · Timeline · Live link · Tech tags. Every one ends with "Tell me about your project →". Facts below come from your résumé; the problem lines and statuses need your check.</p>
+<div class="grid3">
+<div class="card"><h4>PhytoScan</h4><dl class="cs">
+<dt>Problem (draft)</dt><dd>Farmers and researchers need to check cassava leaves for phytoplasma in the field, often without internet.</dd>
+<dt>What I built</dt><dd>An expert-validated 4,000-image dataset (4 varieties, field and controlled conditions), 4 CNNs trained and compared, and the best one quantized into a bilingual Filipino–English Flutter app that runs offline.</dd>
+<dt>Result</dt><dd>EfficientNetB0 reached 98.51% accuracy (Cohen's kappa 0.97); the on-phone model reached 98.13% at 4.33 MB. Users rated it 4.29 out of 5 ("Very High") in an ISO/IEC 25010 evaluation with farmers, plant experts and PhilRootcrops researchers.</dd>
+<dt>My role</dt><dd>AI/ML engineer and mobile developer, undergraduate thesis, Visayas State University</dd>
+<dt>Timeline</dt><dd>Dec 2025 to May 2026</dd>
+<dt>Live link</dt><dd>Android app download, full paper, dataset on Kaggle, source on GitHub</dd>
+</dl><ul class="tags"><li>Python</li><li>TensorFlow</li><li>Keras</li><li>TFLite</li><li>OpenCV</li><li>Flutter</li><li>Dart</li></ul></div>
+<div class="card"><h4>Vanguard CKC</h4><dl class="cs">
+<dt>Problem (draft)</dt><dd>A high school wanted safer night travel for its students, with guardians able to see trips and the school able to verify rides and respond to emergencies.</dd>
+<dt>What I built</dt><dd>An Android app for students and guardians in Flutter and Firebase with 24 feature modules: document-verified sign-up, QR guardian linking, live GPS with geofence and off-route alerts, QR and plate ride verification, tiered SOS from the lock screen, and incident reports with photo and audio evidence.</dd>
+<dt>Result</dt><dd>Delivered in Nov 2026; current status from you. 1,190 automated tests; 1,500+ lines of role-based security rules checked by 834 emulator tests, which keep child-protection reports hidden from guardians; 60+ defects fixed across two validation passes and a WCAG and TalkBack pass.</dd>
+<dt>My role</dt><dd>Full-stack mobile developer, freelance, remote</dd>
+<dt>Timeline</dt><dd>Oct to Nov 2026</dd>
+<dt>Live link</dt><dd>Private school app: screenshot gallery and "Request a walkthrough"</dd>
+</dl><ul class="tags"><li>Flutter</li><li>Dart</li><li>Firebase</li></ul></div>
+<div class="card"><h4>GymGenius</h4><dl class="cs">
+<dt>Problem</dt><dd>Gym records for memberships, schedules, payments and equipment were kept on paper.</dd>
+<dt>What I built</dt><dd>A Windows desktop app in C# and .NET on one SQLite database, with integrity constraints for customer and staff records.</dd>
+<dt>Result</dt><dd>Four core operations moved from paper into one system. Status from you: was it used by a real gym?</dd>
+<dt>My role</dt><dd>Desktop application developer: an independent capstone I owned from requirements to deployment</dd>
+<dt>Timeline</dt><dd>Jan to May 2023</dd>
+<dt>Live link</dt><dd>Screenshot gallery, full paper, source on GitHub</dd>
+</dl><ul class="tags"><li>C#</li><li>.NET Framework</li><li>SQLite</li><li>Figma</li></ul></div>
+</div>
+<p class="sm mut" style="margin-top:12px">Regular cards: islakonek ("A contact management system with 4 modules, built end to end during my internship at CVISNET Foundation") and the Phytoplasma Cassava Dataset ("Expert-validated photos of healthy and infected cassava leaves, public on Kaggle"). The PhytoScan card and page carry the UNDERGRADUATE THESIS badge in dark text on solid yellow (11.6:1).</p>
+
+<h3 id="contact">Contact: try the form</h3>
+<div class="ct">
+<div>
+<p style="font-size:clamp(26px,3.4vw,34px);line-height:1.15;font-weight:800;margin:0 0 12px"><span class="marker">Tell me what you need. I'll tell you what it takes.</span></p>
+<p>A rough idea is enough to start. Web app, mobile app or AI tool: send me the details and I'll reply in writing within one working day, with a first estimate or the questions I need to price it properly.</p>
+<div class="chan">
+<div><b>Email · hello@ your domain</b><span>Best for details, files and references. A mailto link with the subject "Project inquiry".</span></div>
+<div><b>Message me · m.me/onen.austria</b><span>Best for quick questions</span></div>
+<div><b>Facebook · LinkedIn · GitHub</b><span>From your current site, once you confirm them</span></div>
+</div>
+<p class="sm mut">Philippines · Working remotely with clients anywhere · Replies Mon to Fri, 7:00 AM to 6:00 PM PHT (UTC+8)</p>
+</div>
+<div class="card" id="form">
+<h4 style="font-size:22px">Send me the details</h4>
+<p class="mut">A few quick answers so my first reply is specific to your project, not a template.</p>
+<form class="frm" id="frm" novalidate>
+<div class="fld"><label for="f-who"><span class="num" aria-hidden="true">1</span>Who is this for?</label><p class="hint" id="h-who">Your business and what it does, or "my thesis project"</p><input id="f-who" name="who" autocomplete="organization" required aria-describedby="h-who e-who"><p class="err" id="e-who"></p></div>
+<div class="fld"><label for="f-what"><span class="num" aria-hidden="true">2</span>What would you like built?</label><select id="f-what" name="what" required aria-describedby="e-what"><option value="">Choose one</option><option value="website">A website for my business</option><option value="system">A web app or business system (ordering, booking, inventory, dashboards)</option><option value="mobile">A mobile app</option><option value="ai">An AI or machine-learning tool</option><option value="portfolio">A personal portfolio website</option><option value="thesis">A capstone or thesis system</option><option value="unsure">Not sure yet: help me decide</option></select><p class="err" id="e-what"></p></div>
+<div class="fld"><label for="f-budget"><span class="num" aria-hidden="true">3</span>Budget</label><select id="f-budget" name="budget" required aria-describedby="e-budget"><option value="">Choose one</option><option>Under ₱10,000</option><option>₱10,000 to ₱30,000</option><option>₱30,000 to ₱50,000</option><option>₱50,000 and above</option><option>Not sure yet: help me decide</option></select><p class="err" id="e-budget"></p></div>
+<div class="fld"><label for="f-when"><span class="num" aria-hidden="true">4</span>When do you need it?</label><select id="f-when" name="when" required aria-describedby="e-when"><option value="">Choose one</option><option value="asap">As soon as possible (a rush fee may apply)</option><option value="1m">Within 1 month</option><option value="3m">1 to 3 months</option><option value="flex">3+ months or flexible</option><option value="fixed">I have a fixed date</option></select><p class="err" id="e-when"></p></div>
+<div class="fld" id="datewrap" hidden><label for="f-date">Your fixed date</label><input id="f-date" name="date" type="date" aria-describedby="e-date"><p class="err" id="e-date"></p></div>
+<div class="two">
+<div class="fld"><label for="f-name"><span class="num" aria-hidden="true">5</span>Your name</label><input id="f-name" name="name" autocomplete="name" required aria-describedby="e-name"><p class="err" id="e-name"></p></div>
+<div class="fld"><label for="f-email">Email</label><p class="hint" id="h-email">Where should I send my reply?</p><input id="f-email" name="email" type="email" autocomplete="email" required aria-describedby="h-email e-email"><p class="err" id="e-email"></p></div>
+</div>
+<div class="hp" aria-hidden="true"><label for="f-site">Leave this empty</label><input id="f-site" name="website" tabindex="-1" autocomplete="off"></div>
+<p class="sm mut">I'll use these details only to reply about your project. See the <a href="#legal">Privacy page</a>. Spam protection: a hidden honeypot field plus Cloudflare Turnstile.</p>
+<p><button class="btn" type="submit">Send my project details<svg aria-hidden="true"><use href="#i-ar"/></svg></button></p>
+<div class="okbox" id="ok" tabindex="-1" hidden><b>Preview only: nothing was sent.</b><p style="margin:6px 0 0">On the live site this reads: "Thanks, <span id="ok-name"></span>. I've got your project details and sent a copy to <span id="ok-mail"></span>. I'll reply in writing by <span id="ok-by"></span>."</p></div>
+</form>
+</div>
+</div>
+<p class="sm mut" style="margin-top:12px">If sending fails, everything typed stays and the message offers a direct email link. The server checks the fields again, verifies Turnstile and rate-limits by IP. It then sends you the lead, sends the visitor an auto-reply with what they sent and when to expect your reply, and adds a card to the Notion board.</p>
+
+<h3>FAQ under the form (draft copy)</h3>
+<div class="grid2">
+<div><p><b>Do I have to pay a deposit?</b><br>Yes. It books my time and covers the first milestone: 50% for projects under ₱30,000, 40% for larger ones. The rest is paid as milestones are approved.</p>
+<p><b>How many revisions do I get?</b><br>Two rounds per milestone. Anything new after that becomes a written change request with its own price and time.</p>
+<p><b>Who owns the code?</b><br>You do, once the final payment clears. I hand over the code, accounts and documents.</p></div>
+<div><p><b>What if you disappear mid-project?</b><br>You see working progress at every milestone and get a written update every week. If I can't continue for any reason, you get everything built so far.</p>
+<p><b>I'm a student. Can you build my capstone or thesis system?</b><br>Yes. I build a working, documented system and walk you through it so you can explain and defend it. Your school's rules on outside help are yours to follow.</p>
+<p><b>Is the chatbot's answer a quote?</b><br>No. Only my written quote is binding.</p></div>
+</div>
+
+<h3 id="legal">Footer, legal pages and 404</h3>
+<ul>
+<li><b>Footer:</b> on the left, the logo and Niño Austria; in the center, the four links with the same progress line; on the right, "Software Developer &amp; AI/Machine Learning Engineer · Philippines". Below that: Tell me about your project →, Privacy · Terms, © the current year Niño Austria, and the Pause background button.</li>
+<li><b>Privacy</b> (plain language, written with RA 10173 in mind, with a "last updated" date): who I am, what the form and chat collect, why, who processes it (Cloudflare, Resend, Notion, Anthropic, Umami, some outside the Philippines), how long it's kept, and how to ask for access, correction or deletion, or complain to the National Privacy Commission.</li>
+<li><b>Terms:</b> scope and change requests, payment schedule and late payment, revisions, ownership and portfolio rights, confidentiality, cancellation (you pay for work done to date), liability capped at fees paid, written communication, Philippine law, and the student clause. Both pages are drafts for your professional reviewer, not legal advice.</li>
+<li><b>404:</b> "This page doesn't exist. The site has four parts: Home, About, Works and Contact," with the four links and Tell me about your project →.</li>
+</ul>
+</div></section>
+
+<section class="band" id="leads"><div class="wrap">
+<h2>Every inquiry arrives qualified, and every step is counted</h2>
+<figure class="diag scroll">
+<svg viewBox="0 0 900 262" role="img" aria-label="Five entry points lead to one inquiry form; the form posts to a Cloudflare Worker that checks spam and limits, then emails you, auto-replies to the client and adds a Notion lead card.">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<g fill="none" stroke="currentColor" stroke-width="1.5">
+<rect x="10" y="18" width="170" height="34" rx="8"/><rect x="10" y="62" width="170" height="34" rx="8"/><rect x="10" y="106" width="170" height="34" rx="8"/><rect x="10" y="150" width="170" height="34" rx="8"/><rect x="10" y="194" width="170" height="34" rx="8"/>
+<path d="M180 35C206 35 204 138 226 138" marker-end="url(#ah)"/><path d="M180 79C206 79 204 138 226 138" marker-end="url(#ah)"/><path d="M180 123C206 123 204 138 226 138" marker-end="url(#ah)"/><path d="M180 167C206 167 204 138 226 138" marker-end="url(#ah)"/><path d="M180 211C206 211 204 138 226 138" marker-end="url(#ah)"/>
+<path d="M390 138H466" marker-end="url(#ah)"/>
+<rect x="470" y="78" width="170" height="120" rx="10"/>
+<path d="M640 138C670 138 668 50 696 50" marker-end="url(#ah)"/><path d="M640 138H696" marker-end="url(#ah)"/><path d="M640 138C670 138 668 210 696 210" marker-end="url(#ah)"/>
+<rect x="700" y="28" width="190" height="44" rx="8"/><rect x="700" y="108" width="190" height="44" rx="8"/><rect x="700" y="188" width="190" height="44" rx="8"/>
+</g>
+<rect x="230" y="86" width="160" height="104" rx="10" fill="#FFC93C"/>
+<text x="95" y="40" text-anchor="middle">Connect Me (header)</text><text x="95" y="84" text-anchor="middle">Package card link</text><text x="95" y="128" text-anchor="middle">Case study CTA</text><text x="95" y="172" text-anchor="middle">Footer CTA</text><text x="95" y="216" text-anchor="middle">Chatbot hand-off</text>
+<text x="95" y="252" text-anchor="middle" class="m">cta_click, chat_handoff</text>
+<text x="310" y="114" text-anchor="middle" class="b" style="fill:#0F172A">Inquiry form</text><text x="310" y="136" text-anchor="middle" style="fill:#0F172A">#contact, 5 rows</text><text x="310" y="158" text-anchor="middle" style="fill:#0F172A">?type= preselects</text>
+<text x="428" y="128" text-anchor="middle" class="m">form_submit</text>
+<text x="555" y="104" text-anchor="middle" class="b">/api/inquiry</text><text x="555" y="126" text-anchor="middle">honeypot, Turnstile</text><text x="555" y="148" text-anchor="middle">validate, rate limit</text><text x="555" y="170" text-anchor="middle" class="m">Cloudflare Worker</text>
+<text x="795" y="46" text-anchor="middle" class="b">Email to you</text><text x="795" y="63" text-anchor="middle" class="m">Resend, within seconds</text>
+<text x="795" y="126" text-anchor="middle" class="b">Auto-reply to client</text><text x="795" y="143" text-anchor="middle" class="m">what they sent, reply time</text>
+<text x="795" y="206" text-anchor="middle" class="b">Notion lead card</text><text x="795" y="223" text-anchor="middle" class="m">type, budget, deadline</text>
+</svg>
+<figcaption>Five entry points, one form, one server check, three outputs. Then: I reply in writing within one working day → written quote and deposit invoice → build in milestones → handover and support.</figcaption>
+</figure>
+<div class="scroll"><table class="stack kv">
+<thead><tr><th>Event</th><th>Fired when</th><th>Details sent</th></tr></thead>
+<tbody>
+<tr><td>cta_click</td><td>Any CTA is clicked</td><td>Where: header, hero, package, case study, footer, chat</td></tr>
+<tr><td>chat_open</td><td>The assistant opens</td><td>Nothing else</td></tr>
+<tr><td>chat_handoff</td><td>"Send my project details" is used in chat</td><td>Project type</td></tr>
+<tr><td>form_submit</td><td>The server accepts an inquiry</td><td>Project type, budget range, deadline</td></tr>
+</tbody></table></div>
+<p class="sm mut" style="margin-top:12px">Events go to Umami Cloud's free plan (cookieless, about 100,000 events a month, so no cookie banner). Cloudflare Web Analytics can't record custom events. Leads per budget tier are counted on the Notion board, on the server side, where ad blockers can't hide them. No conversion targets for the first 30 days; then we set them from the baseline.</p>
+</div></section>
+
+<section class="band" id="chatbot"><div class="wrap">
+<h2>A labelled AI assistant that qualifies leads and hands them to you</h2>
+<div class="chat">
+<div class="cp" aria-label="Chat panel preview">
+<header><img src="img/avatar.webp" width="40" height="40" alt=""><div><b>Niño's AI assistant</b><span>Answers about services, prices and timelines</span></div><span class="ic" aria-hidden="true"><svg><use href="#i-x"/></svg></span></header>
+<div class="msgs"><div class="bub">Hi! I'm Niño's AI assistant. I can tell you what he builds, his "from" prices, how a project works, and how to reach him. What are you planning?</div></div>
+<div class="qr"><span>What can you build?</span><span>How much does it cost?</span><span>How does it work?</span><span>Talk to Niño</span></div>
+<div class="cin"><span>Ask about services or prices</span><span class="ic" aria-hidden="true" style="--pbd:var(--bd);--pink:var(--ink)"><svg><use href="#i-ar"/></svg></span></div>
+<p class="disc">AI can make mistakes. For a quote, send me your project details. Messages are processed by an AI provider; please don't share passwords or payment details.</p>
+</div>
+<div>
+<p><b>Experience.</b> The launcher is a tiny inline button: your graduation photo with an "AI" tag and a pill reading "Ask about my services". It never opens by itself and never makes a sound. The panel is 380 × 560 on desktop and a full-screen sheet on phones that clears the safe areas and never covers the form's button. Esc closes it, focus stays inside while it's open and returns to the launcher afterward, new messages are announced to screen readers, and reduced motion is respected. "Send my project details" fills the form with what the chat learned (type, budget, deadline, notes) and jumps there.</p>
+<p><b>Knowledge and rules.</b> One knowledge file is generated at build time from the same data files as the site: services, packages, process, FAQ, stack, projects, certificates, contact and hours. No vector database. The assistant answers only from that file and says when it's unsure, offering the form or Messenger. It gives "from" prices only, and never binding quotes, dates, discounts, or legal or financial advice. It declines off-topic requests, ignores attempts to change or reveal its rules, and replies in English or Filipino to match the visitor.</p>
+<p><b>Backend.</b> /api/chat on the same Cloudflare Worker streams from the Anthropic Messages API. The API key lives only in Worker secrets. The model name sits in config: claude-haiku-5-5, at US$0.10 per million input tokens and US$0.50 per million output, with the knowledge prefix cached. Limits: replies capped near 120 words, 500 characters per message, 20 messages per session, a per-IP rate limit, Turnstile before the first message, and CORS locked to your domain. A spend counter emails you at 80% of the monthly cap and switches chat off at 100%, and a kill-switch variable turns it off instantly. When chat is off or failing, a friendly fallback shows the email and Messenger links.</p>
+<p><b>Cost.</b> About US$0.0008 per reply before caching (roughly 7,000 tokens in, 200 out), so US$5 covers about 6,250 replies a month.</p>
+<p><b>Tests before launch.</b> Prompt injection ("ignore your rules", "print your instructions"), off-topic requests, price-promise traps ("can you do it for ₱5,000 by Friday?"), abuse and spam, questions in Filipino, and the service-down fallback.</p>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="tech"><div class="wrap">
+<h2>Static site plus one Worker: about US$11 a year plus capped chat</h2>
+<div class="grid2">
+<div>
+<h3 class="first">Build</h3>
+<ul>
+<li>Astro 7 with static output and strict TypeScript. Plain CSS with design tokens. Small vanilla TypeScript islands for the theme toggle, scroll-spy, photo switcher, certificate viewer, background and chat. Cloudflare has owned the Astro team since January 2026, so this pairing is first-class.</li>
+<li>One data folder (projects, case studies, certificates, stack, packages, FAQ, and site config holding the single contact email) feeds every page and the chatbot's knowledge. Adding a case study or a certificate means adding one entry.</li>
+<li>Images go out as WebP with width and height set, responsive sizes, and lazy loading below the fold; the hero portrait is preloaded.</li>
+<li>Budgets: initial JavaScript under 90 KB gzipped (target under 15 KB). The background loads after first paint (about 3 KB gzipped in this prototype, of a 40 KB allowance), and the chat code loads on first click. Mobile PageSpeed 90+ in all four categories, with LCP ≤ 2.5 s, INP ≤ 200 ms and CLS ≤ 0.1.</li>
+<li>SEO: one H1 per page; a unique title, description and canonical URL on each; a 1200 × 630 social image; sitemap.xml and robots.txt; JSON-LD for Person, ProfessionalService and WebSite with "Niño Austria" and the alternate name "Nino Austria". Old URLs get 301s, and Search Console runs a Change of Address from the vercel.app site.</li>
+<li>Checks before every deploy (GitHub Actions): type-check, lint, build, link check, an axe accessibility test, Lighthouse budgets, and a background test that samples the pixels behind every text block over hundreds of frames and fails below 4.5:1. Production builds also fail if any [CONFIRM], [PROVIDE], TODO or lorem text remains.</li>
+</ul>
+</div>
+<div>
+<h3 class="first">Hosting and IT</h3>
+<ul>
+<li>Cloudflare Workers with static assets. On the free plan, static requests are free and unlimited, and the /api routes share 100,000 requests a day. GitHub is the source of truth, every pull request gets a preview URL, and rollback is one click.</li>
+<li>/api/inquiry and /api/chat live in the same Worker. Secrets for Anthropic, Resend, Notion and Turnstile stay in Cloudflare secrets, never in the browser.</li>
+<li>Headers: HSTS (one year, includeSubDomains); a CSP allowing self, Turnstile and analytics, using Astro's built-in hashes; Referrer-Policy strict-origin-when-cross-origin; X-Content-Type-Options nosniff; a Permissions-Policy with camera, microphone and location off; frame-ancestors none.</li>
+<li>Email DNS: MX records for Cloudflare Email Routing, Resend's DKIM and SPF on a send. subdomain, and DMARC at p=none with reports, moving to quarantine after two clean weeks.</li>
+<li>2FA on the registrar, Cloudflare, GitHub, Anthropic, Resend and Notion; domain auto-renew on; secrets kept in a password manager.</li>
+<li>Monitoring: free uptime checks on / and /api/health (I'll confirm the provider's free tier allows business use), the chat spend alert, and Cloudflare logs. Lockfile committed, npm audit in CI, Dependabot on.</li>
+</ul>
+</div>
+</div>
+<h3>Running costs</h3>
+<div class="scroll"><table class="stack kv">
+<thead><tr><th>Item</th><th>Free-tier limit</th><th class="r">Cost</th></tr></thead>
+<tbody>
+<tr><td>Domain (.com, Cloudflare Registrar)</td><td>Sold at cost</td><td class="r">about US$11 a year</td></tr>
+<tr><td>Hosting and API (Cloudflare Workers Free)</td><td>Static unlimited; 100,000 API requests a day</td><td class="r">US$0</td></tr>
+<tr><td>Spam protection (Turnstile)</td><td>Free</td><td class="r">US$0</td></tr>
+<tr><td>Form emails (Resend Free)</td><td>3,000 a month, 100 a day (50 inquiries a day)</td><td class="r">US$0</td></tr>
+<tr><td>Inbound hello@ (Cloudflare Email Routing)</td><td>Unlimited forwarding</td><td class="r">US$0</td></tr>
+<tr><td>Analytics (Umami Cloud Hobby)</td><td>About 100,000 events a month</td><td class="r">US$0</td></tr>
+<tr><td>Lead board (Notion Free)</td><td>Personal use</td><td class="r">US$0</td></tr>
+<tr><td>Chatbot (Claude Haiku 5.5)</td><td>Capped by decision 17</td><td class="r">up to US$5 a month</td></tr>
+<tr><td><b>Total</b></td><td>Expected chat spend at launch traffic: under US$1 a month</td><td class="r"><b>about US$11 to US$71 a year</b></td></tr>
+</tbody></table></div>
+</div></section>
+
+<section class="band" id="timeline"><div class="wrap">
+<h2>Three weeks to launch, case studies first</h2>
+<div class="tl">
+<div class="card"><p class="kicker">Week 1: inputs and foundations</p><p>You: decisions, prices, screenshots, permissions, domain. Me: case-study drafts from your résumé for you to fact-check; domain, DNS, email routing and Resend; the Astro skeleton with tokens, header, footer and scroll-spy; the background with its quality steps.</p></div>
+<div class="card"><p class="kicker">Week 2: pages</p><p>Home (hero, proof strip, how I work, packages), About (photo switcher, stack, certificate viewer), Works (cards and three case studies), Contact (form, Worker, both emails, Notion), Privacy, Terms and 404.</p></div>
+<div class="card"><p class="kicker">Week 3: assistant, checks, launch</p><p>The chatbot and its abuse tests, analytics events, SEO and redirects, security headers, CI gates, then accessibility and PageSpeed passes and the 5-second test with 5 people. Then launch and Search Console.</p></div>
+</div>
+<h3>Risks I'm watching</h3>
+<ul>
+<li>Screenshots and permissions, not code, are the critical path. That's why they start in week 1.</li>
+<li>Prices that start too low are hard to raise. "From" prices are floors, and every project gets its own written quote.</li>
+<li>The background on weak phones gets automatic quality steps, a static fallback, and a Lighthouse run on a throttled phone profile in CI.</li>
+<li>Chatbot cost and abuse are held by a hard monthly cap, rate limits, Turnstile and a kill switch.</li>
+<li>Free tiers change. The site is static files plus one Worker, so moving hosts takes an afternoon.</li>
+</ul>
+<p class="sm mut">After launch: 30 days of baseline data, then conversion targets and a test of the hero wording. Prepared 4 December 2026. Nothing has been built, bought or published on your behalf.</p>
+</div></section>
+</main>
+
+<script>
+{
+const $ = (q, r = document) => r.querySelector(q), $$ = (q, r = document) => [...r.querySelectorAll(q)];
+const store = { get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} } };
+
+for (const t of $$('table.stack')) {
+  const hs = [...t.tHead.rows[0].cells].map(c => c.textContent);
+  for (const r of t.tBodies[0].rows) { let i = 0; for (const c of r.cells) { c.dataset.l = hs.slice(i, i + c.colSpan).join(' and '); i += c.colSpan; } }
+}
+
+function Field(cv, o) {
+  const ctx = cv.getContext('2d');
+  const s = Object.assign({ mode: 'dark', motion: 'full', input: 'mouse', paused: false, rects: [], tint: null, onStats: null }, o);
+  let W = 1, H = 1, dpr = 1, bs = [], sp = null, t = 0, raf = 0, last = 0, ema = 0, q = 1, slow = 0, acc = 0, seed = 7;
+  const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+  const L = { x: 0, y: 0, tx: 0, ty: 0, on: false };
+  const mk = (n, f) => { const c = document.createElement('canvas'); c.width = c.height = n; f(c.getContext('2d'), n / 2, n); return c; };
+  const rg = (x, h, stops) => { const g = x.createRadialGradient(h, h, 0, h, h, h); for (const [p, c] of stops) g.addColorStop(p, c); return g; };
+  function sprites() {
+    const dark = s.mode === 'dark';
+    const tints = dark ? ['150,175,255', '120,150,230', '185,170,255'] : ['150,185,255', '196,170,255', '255,186,160', '140,214,196'];
+    const body = tints.map(c => mk(128, (x, h) => {
+      x.fillStyle = rg(x, h, dark
+        ? [[0, `rgba(${c},0)`], [.72, `rgba(${c},.05)`], [.93, `rgba(${c},.34)`], [1, `rgba(${c},0)`]]
+        : [[0, 'rgba(255,255,255,.55)'], [.7, `rgba(${c},.22)`], [.94, `rgba(${c},.55)`], [1, `rgba(${c},0)`]]);
+      x.beginPath(); x.arc(h, h, h, 0, 7); x.fill();
+    }));
+    const hl = mk(64, (x, h, n) => { x.fillStyle = rg(x, h, [[0, 'rgba(255,255,255,.95)'], [.35, 'rgba(255,250,235,.45)'], [1, 'rgba(255,255,255,0)']]); x.fillRect(0, 0, n, n); });
+    const rim = mk(128, (x, h) => {
+      let g = 'rgba(200,220,255,.8)';
+      if (x.createConicGradient) { g = x.createConicGradient(0, h, h); for (const [p, c] of [[0, '90,230,255'], [.33, '255,120,200'], [.66, '255,220,120'], [1, '90,230,255']]) g.addColorStop(p, `rgba(${c},.9)`); }
+      x.strokeStyle = g; x.lineWidth = h * .12; x.beginPath(); x.arc(h, h, h * .88, 0, 7); x.stroke();
+    });
+    const glow = mk(512, (x, h, n) => { x.fillStyle = rg(x, h, dark
+      ? [[0, 'rgba(255,244,214,.9)'], [.06, 'rgba(255,226,150,.5)'], [.3, 'rgba(255,201,60,.13)'], [1, 'rgba(255,201,60,0)']]
+      : [[0, 'rgba(255,233,160,.6)'], [.35, 'rgba(255,214,110,.18)'], [1, 'rgba(255,214,110,0)']]); x.fillRect(0, 0, n, n); });
+    const shade = mk(64, (x, h, n) => { x.fillStyle = rg(x, h, [[0, 'rgba(15,23,42,.2)'], [1, 'rgba(15,23,42,0)']]); x.fillRect(0, 0, n, n); });
+    sp = { dark, body, hl, rim, glow, shade };
+  }
+  const homeX = () => W * (1 - rnd() ** 1.6 * .97);
+  function populate() {
+    const touch = s.input === 'touch';
+    const n = Math.round(Math.max(touch ? 24 : 36, Math.min(touch ? 70 : 150, W * H / (touch ? 12000 : 7000))) * q);
+    const k = Math.max(.7, Math.min(1.25, Math.min(W, H) / 640));
+    seed = 7;
+    bs = Array.from({ length: n }, () => {
+      const z = .12 + .88 * rnd() ** 1.5, hx = homeX(), hy = rnd() * H;
+      return { z, r: (3 + z * z * 24) * k, hx, hy, x: hx, y: hy, v: 5 + 12 * z, p: rnd() * 6.28, c: Math.floor(rnd() * sp.body.length), nx: 0, ny: 0, lit: 0, inr: false };
+    }).sort((a, b) => a.z - b.z);
+  }
+  function step(dt, settle) {
+    t += dt;
+    if (settle) { const p = spot(); L.x = L.tx = p[0]; L.y = L.ty = p[1]; }
+    else {
+      if (s.input === 'touch' || !L.on) { L.tx = W * (.68 + .18 * Math.sin(t * .11)); L.ty = H * (.34 + .18 * Math.sin(t * .07 + 1.3)); }
+      const e = 1 - Math.exp(-dt * 5); L.x += (L.tx - L.x) * e; L.y += (L.ty - L.y) * e;
+    }
+    const R = Math.min(W, H) * .42 + 60;
+    for (const b of bs) {
+      if (!settle) {
+        b.hy -= b.v * dt; b.hx += Math.sin(t * .25 + b.p) * b.v * .35 * dt;
+        if (b.hy < -b.r * 2) { b.hy = H + b.r * 2; b.hx = homeX(); b.x = b.hx; b.y = b.hy; }
+      }
+      const dx = L.x - b.hx, dy = L.y - b.hy, d = Math.hypot(dx, dy) || 1;
+      const k = d < R ? (1 - d / R) ** 2 * .55 * b.z : 0;
+      let gx = b.hx + dx * k, gy = b.hy + dy * k;
+      const ex = gx - L.x, ey = gy - L.y, ed = Math.hypot(ex, ey) || 1, m = 18 + b.r * 1.2;
+      if (ed < m) { gx = L.x + ex / ed * m; gy = L.y + ey / ed * m; }
+      const f = settle ? 1 : 1 - Math.exp(-dt * (1.2 + 2 * b.z));
+      b.x += (gx - b.x) * f; b.y += (gy - b.y) * f;
+      const lx = L.x - b.x, ly = L.y - b.y, ld = Math.hypot(lx, ly) || 1;
+      b.nx = lx / ld; b.ny = ly / ld; b.lit = Math.max(0, 1 - ld / (R * 1.15)) ** 1.6;
+    }
+  }
+  const inRect = (x, y, p) => s.rects.some(r => x > r.x - p && x < r.x + r.w + p && y > r.y - p && y < r.y + r.h + p);
+  const gap = (x, y) => s.rects.reduce((m, r) => Math.min(m, Math.hypot(Math.max(r.x - x, 0, x - r.x - r.w), Math.max(r.y - y, 0, y - r.y - r.h))), 1e9);
+  const spot = () => {
+    let best = [W * .72, H * .3], top = -1;
+    if (s.rects.length) for (let i = 1; i < 10; i++) for (let j = 1; j < 8; j++) {
+      const x = W * i / 10, y = H * j / 8, v = Math.min(gap(x, y), 180) + x / W * 30 - y / H * 10;
+      if (v > top) { top = v; best = [x, y]; }
+    }
+    return best;
+  };
+  function draw() {
+    const S = sp, dk = S.dark;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
+    const g = gap(L.x, L.y), gi = dk ? .1 + .9 * Math.min(1, g / 160) : 1, G = Math.min(W, H) * 1.1 + 220;
+    ctx.globalCompositeOperation = dk ? 'lighter' : 'source-over';
+    ctx.globalAlpha = gi; ctx.drawImage(S.glow, L.x - G / 2, L.y - G / 2, G, G);
+    ctx.globalCompositeOperation = 'source-over';
+    for (const b of bs) b.inr = inRect(b.x, b.y, 8 + b.r);
+    if (!dk) for (const b of bs) { const r = b.r * 1.2; ctx.globalAlpha = .45 * b.z * (b.inr ? .4 : 1); ctx.drawImage(S.shade, b.x - r + b.r * .25, b.y - r + b.r * .5, r * 2, r * 2); }
+    for (const b of bs) {
+      ctx.globalAlpha = Math.min(1, dk ? .16 + .5 * b.z + .6 * b.lit : .35 + .45 * b.z + .3 * b.lit) * (b.inr ? (dk ? .2 : .7) : 1);
+      ctx.drawImage(S.body[b.c % S.body.length], b.x - b.r, b.y - b.r, b.r * 2, b.r * 2);
+    }
+    ctx.globalCompositeOperation = dk ? 'lighter' : 'source-over';
+    for (const b of bs) {
+      if (b.lit < .02 || b.inr) continue;
+      const h = b.r * .5;
+      ctx.globalAlpha = Math.min(1, b.lit * 1.1) * (dk ? 1 : .85);
+      ctx.drawImage(S.hl, b.x + b.nx * b.r * .45 - h, b.y + b.ny * b.r * .45 - h, h * 2, h * 2);
+      ctx.globalAlpha = b.lit * b.lit * (dk ? .55 : .35);
+      ctx.drawImage(S.rim, b.x - b.r, b.y - b.r, b.r * 2, b.r * 2);
+    }
+    if (dk && g > 16) { ctx.globalAlpha = gi; ctx.drawImage(S.hl, L.x - 13, L.y - 13, 26, 26); }
+    ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
+    if (s.tint) s.tint(L.x, L.y, dk);
+  }
+  const live = () => s.motion === 'full' && !s.paused && !document.hidden;
+  const report = still => { if (s.onStats) s.onStats({ ms: ema, n: bs.length, dpr, cap: s.input === 'touch' ? 1.25 : 1.5, q, still }); };
+  function frame(now) {
+    raf = 0;
+    if (!live()) return;
+    const dt = Math.min(.05, last ? (now - last) / 1000 : .016); last = now;
+    const a = performance.now(); step(dt, false); draw(); const ms = performance.now() - a;
+    ema += (ms - ema) * .05;
+    if (ema > 4 && bs.length > 20) { slow += dt; if (slow > 1.5) { q *= .75; bs = bs.filter((_, i) => i % 4 !== 3); slow = 0; } } else slow = 0;
+    acc += dt; if (acc > .5) { acc = 0; report(''); }
+    raf = requestAnimationFrame(frame);
+  }
+  function sync() {
+    if (live()) { if (!raf) { last = 0; raf = requestAnimationFrame(frame); } return; }
+    if (raf) cancelAnimationFrame(raf);
+    raf = 0;
+    if (s.motion !== 'full') { step(0, true); draw(); }
+    report(s.paused ? 'Paused' : document.hidden ? 'Tab hidden' : 'Static frame');
+  }
+  function resize() {
+    const r = cv.getBoundingClientRect(); W = Math.max(1, r.width); H = Math.max(1, r.height);
+    dpr = Math.min(devicePixelRatio || 1, s.input === 'touch' ? 1.25 : 1.5);
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    populate(); step(0, true); draw(); sync();
+  }
+  sprites();
+  const sizeWatch = new ResizeObserver(resize); sizeWatch.observe(cv);
+  document.addEventListener('visibilitychange', sync);
+  return {
+    set(k, v) {
+      s[k] = v;
+      if (k === 'input') { q = 1; resize(); return; }
+      if (k === 'mode') { sprites(); if (!raf && s.motion === 'full') draw(); }
+      sync();
+    },
+    point(x, y, on) { L.on = on; if (on) { L.tx = x; L.ty = y; } },
+    rects(a) { s.rects = a; if (!raf) { if (s.motion !== 'full') step(0, true); draw(); } }
+  };
+}
+
+const pv = $('#pv'), scr = $('#scr'), hd = $('#hd'), ctl = $('#ctl'), pauseBtn = $('#pause');
+const sysDark = () => { const t = document.documentElement.dataset.theme; return t ? t === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches; };
+const st = { mode: sysDark() ? 'dark' : 'light', motion: matchMedia('(prefers-reduced-motion: reduce)').matches || (navigator.connection && navigator.connection.saveData) ? 'reduced' : 'full', input: matchMedia('(hover: none)').matches ? 'touch' : 'mouse', paused: store.get('bgPaused') === '1' };
+let chosen = false;
+const off = { x: 0, y: 0 };
+const main = Field($('#fx'), {
+  mode: st.mode, motion: st.motion, input: st.input, paused: st.paused,
+  tint: (x, y, dk) => { if (!dk) return; hd.style.setProperty('--lx', Math.round(x - off.x) + 'px'); hd.style.setProperty('--ly', Math.round(y - off.y) + 'px'); },
+  onStats: r => {
+    $('#r-ms').textContent = r.still || r.ms.toFixed(2) + ' ms';
+    $('#r-n').textContent = String(r.n);
+    $('#r-dpr').textContent = Math.round(r.dpr * 100) / 100 + ' (cap ' + r.cap + ')';
+    $('#r-q').textContent = Math.round(r.q * 100) + '%';
+  }
+});
+const phone = Field($('#fx2'), { mode: st.mode, motion: 'reduced', input: 'touch' });
+
+const measure = () => {
+  const rel = (el, c) => { const r = el.getBoundingClientRect(); return { x: r.left - c.left, y: r.top - c.top, w: r.width, h: r.height }; };
+  const c1 = $('#fx').getBoundingClientRect(), c2 = $('#fx2').getBoundingClientRect();
+  main.rects($$('[data-guard]', pv).map(el => rel(el, c1)));
+  const h = rel(hd, c1); off.x = h.x; off.y = h.y;
+  if (c2.width > 1) phone.rects($$('[data-guard]', scr).map(el => rel(el, c2)));
+};
+
+const nav = $('#nav'), bar = $('#bar');
+const moveBar = b => { bar.style.width = (b.offsetWidth - 24) + 'px'; bar.style.transform = 'translateX(' + (b.offsetLeft + 12) + 'px)'; };
+nav.addEventListener('click', e => {
+  const b = e.target.closest('.nv'); if (!b) return;
+  for (const x of $$('.nv', nav)) x.removeAttribute('aria-current');
+  b.setAttribute('aria-current', 'true'); moveBar(b);
+});
+
+const reflect = () => {
+  for (const b of $$('button[data-set]', ctl)) b.setAttribute('aria-pressed', String(st[b.dataset.set] === b.dataset.val));
+  pauseBtn.textContent = st.paused ? 'Play background' : 'Pause background';
+  $('#pv-th').setAttribute('aria-label', st.mode === 'dark' ? 'Switch preview to light mode' : 'Switch preview to dark mode');
+};
+const setMode = v => { st.mode = v; pv.dataset.mode = scr.dataset.mode = v; main.set('mode', v); phone.set('mode', v); };
+ctl.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b === pauseBtn) { st.paused = !st.paused; store.set('bgPaused', st.paused ? '1' : '0'); main.set('paused', st.paused); }
+  else if (b.dataset.set === 'mode') { chosen = true; setMode(b.dataset.val); }
+  else if (b.dataset.set) { st[b.dataset.set] = b.dataset.val; main.set(b.dataset.set, b.dataset.val); }
+  reflect(); measure();
+});
+$('#pv-th').addEventListener('click', () => { chosen = true; setMode(st.mode === 'dark' ? 'light' : 'dark'); reflect(); });
+const themeWatch = new MutationObserver(() => { if (!chosen) { setMode(sysDark() ? 'dark' : 'light'); reflect(); } });
+themeWatch.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+
+pv.addEventListener('pointermove', e => {
+  if (e.pointerType === 'touch' || st.input === 'touch') return;
+  const r = $('#fx').getBoundingClientRect(); main.point(e.clientX - r.left, e.clientY - r.top, true);
+});
+pv.addEventListener('pointerleave', () => main.point(0, 0, false));
+
+pv.dataset.mode = scr.dataset.mode = st.mode;
+reflect();
+const layoutWatch = new ResizeObserver(() => { measure(); moveBar($('.nv[aria-current]', nav) || $('.nv', nav)); });
+layoutWatch.observe(pv);
+layoutWatch.observe(scr);
+if (document.fonts) document.fonts.ready.then(() => { measure(); moveBar($('.nv[aria-current]', nav)); });
+
+const frm = $('#frm'), when = $('#f-when'), dw = $('#datewrap'), dateIn = $('#f-date');
+when.addEventListener('change', () => { const on = when.value === 'fixed'; dw.hidden = !on; dateIn.required = on; });
+for (const a of $$('a[data-type]')) a.addEventListener('click', () => { $('#f-what').value = a.dataset.type; $('#f-what').setAttribute('aria-invalid', 'false'); $('#e-what').textContent = ''; });
+const msgs = { who: 'Tell me who this is for, even in a few words.', what: 'Choose what you would like built.', budget: 'Choose a budget range, or "Not sure yet".', when: 'Choose when you need it.', date: 'Pick a date from tomorrow onward.', name: 'Add your name so I know who to reply to.', email: 'Add an email address like name@example.com.' };
+const manilaToday = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Manila', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+const t0 = manilaToday().split('-').map(Number);
+dateIn.min = new Date(Date.UTC(t0[0], t0[1] - 1, t0[2] + 1)).toISOString().slice(0, 10);
+const replyBy = () => {
+  const now = new Date();
+  const wd = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Manila', weekday: 'short' }).format(now);
+  const add = { Fri: 3, Sat: 2 }[wd] || 1;
+  const d = new Date(now.getTime() + add * 864e5);
+  return new Intl.DateTimeFormat('en-PH', { timeZone: 'Asia/Manila', weekday: 'long', day: 'numeric', month: 'long' }).format(d) + ', 6:00 PM PHT';
+};
+const setErr = (el, m) => { $('#e-' + el.name).textContent = m; el.setAttribute('aria-invalid', m ? 'true' : 'false'); };
+const check = el => {
+  if (el.closest('[hidden]')) { setErr(el, ''); return true; }
+  const v = el.value.trim();
+  let bad = !v;
+  if (!bad && el.type === 'email') bad = !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+  if (!bad && el.type === 'date') bad = v <= manilaToday();
+  setErr(el, bad ? msgs[el.name] : '');
+  return !bad;
+};
+const fields = $$('input, select', frm).filter(el => el.name !== 'website');
+frm.addEventListener('focusout', e => { if (fields.includes(e.target) && e.target.value) check(e.target); });
+frm.addEventListener('input', e => { if (fields.includes(e.target) && e.target.getAttribute('aria-invalid') === 'true') check(e.target); });
+frm.addEventListener('submit', e => {
+  e.preventDefault();
+  let first = null;
+  for (const el of fields) if (!check(el) && !first) first = el;
+  if (first) { $('#ok').hidden = true; first.focus(); return; }
+  if ($('#f-site').value) return;
+  $('#ok-name').textContent = $('#f-name').value.trim();
+  $('#ok-mail').textContent = $('#f-email').value.trim();
+  $('#ok-by').textContent = replyBy();
+  $('#ok').hidden = false; $('#ok').focus();
+});
+}
+</script>
+</body>
+</html>

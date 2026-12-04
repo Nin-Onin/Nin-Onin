@@ -1,0 +1,13 @@
+---
+/**
+ * The bubbles-and-light background. A static CSS artwork is always present (and is all that
+ * reduced-motion and Save-Data visitors get); the animated canvas loads after first paint.
+ */
+---
+
+<div class="fx-static" aria-hidden="true"></div>
+<canvas class="fx" aria-hidden="true" data-fx></canvas>
+
+<script>
+  import '../scripts/bg/boot';
+</script>

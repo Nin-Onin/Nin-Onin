@@ -1,0 +1,89 @@
+---
+import Base from '../layouts/Base.astro';
+import { site, mailto } from '../data/site';
+import { fees, paymentTerms } from '../data/offer';
+import { peso } from '../lib/format';
+
+const updated = '4 December 2026';
+---
+
+<Base title={`Terms · ${site.name}`} description="The terms I work under: quotes, payments, revisions, ownership, support and governing law.">
+  <div class="sec">
+    <div class="wrap">
+      <article class="card prose">
+        <h1>Terms of work</h1>
+        <p class="mut">Last updated {updated}. Your written quote can add to these terms; where the two differ, the quote applies.</p>
+
+        <h2>1. Quotes and scope</h2>
+        <p>
+          Every project starts with a written quote that sets the scope, price, milestones and timeline. The “from” prices on this site, and
+          anything the AI assistant says, are not quotes.
+        </p>
+
+        <h2>2. Change requests</h2>
+        <p>Anything outside the agreed scope becomes a written change request with its own price and time, which you approve before I start it.</p>
+
+        <h2>3. Payments</h2>
+        <ul>
+          {paymentTerms.filter((t) => /deposit|GCash/.test(t)).map((t) => <li>{t}</li>)}
+          <li>Minimum project fee: {peso(fees.minimum)}.</li>
+          <li>Rush delivery (deadline under {fees.rushUnderWeeks} weeks): +{fees.rushPercent}%.</li>
+          <li>Clients outside the Philippines are quoted in US dollars.</li>
+        </ul>
+
+        <h2>4. Late payment</h2>
+        <p>Work pauses when a payment is 7 days late and restarts when it’s paid. The timeline moves by the same number of days.</p>
+
+        <h2>5. Revisions</h2>
+        <p>Each milestone includes two revision rounds.</p>
+
+        <h2>6. Timelines</h2>
+        <p>
+          Timelines are estimates that depend on getting your feedback, content and access on time. If anything puts a date at risk, I tell you
+          in writing as soon as I know.
+        </p>
+
+        <h2>7. Ownership</h2>
+        <p>
+          You own the code and project files once the final payment clears. I may show the project in my portfolio unless we agree otherwise in
+          writing. Third-party libraries and tools stay under their own licences.
+        </p>
+
+        <h2>8. Third-party costs</h2>
+        <p>Domains, hosting, app store fees, paid APIs and similar services are billed to you at cost, in your name where possible.</p>
+
+        <h2>9. Confidentiality</h2>
+        <p>I keep your business information confidential and use it only for your project.</p>
+
+        <h2>10. Support</h2>
+        <p>You get 30 days of bug fixes after launch for problems in the work I delivered. New features and changes are quoted separately.</p>
+
+        <h2>11. Cancellation</h2>
+        <p>Either of us can cancel in writing. You pay for the work done up to that point, and I hand over everything built so far.</p>
+
+        <h2>12. If I can’t finish</h2>
+        <p>If I can’t continue for any reason, you get everything built so far.</p>
+
+        <h2>13. Liability</h2>
+        <p>My total liability for any claim about a project is limited to the fees you paid for it. I’m not liable for indirect losses, such as lost profits.</p>
+
+        <h2>14. Communication</h2>
+        <p>We agree on scope, prices, dates and changes in writing. Email and chat messages count.</p>
+
+        <h2>15. Students</h2>
+        <p>
+          If you’re a student, you’re responsible for following your school’s rules on outside help, and for being able to explain and present
+          the work yourself. I build a working, documented system and walk you through it.
+        </p>
+
+        <h2>16. Governing law</h2>
+        <p>
+          These terms follow the laws of the Philippines. If we disagree, we’ll first try to settle it in good faith. If that fails, the proper
+          courts of {site.venue} have jurisdiction.
+        </p>
+
+        <p>Questions about these terms: <a href={mailto}>{site.email}</a>.</p>
+      </article>
+    </div>
+  </div>
+</Base>

@@ -1,0 +1,140 @@
+---
+import { createHash } from 'node:crypto';
+import { PUBLIC_UMAMI_WEBSITE_ID } from 'astro:env/client';
+import '../styles/global.css';
+import Sprite from '../components/Sprite.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Background from '../components/Background.astro';
+import Chat from '../components/Chat.astro';
+import { site } from '../data/site';
+import { packages } from '../data/offer';
+
+interface Props {
+  title: string;
+  description: string;
+  /** Section to mark current in the navigation (pages other than home). */
+  current?: string;
+  /** Adds the Person, ProfessionalService and WebSite structured data (home page only). */
+  structuredData?: boolean;
+  noindex?: boolean;
+}
+const { title, description, current, structuredData = false, noindex = false } = Astro.props;
+const base = Astro.site ?? new URL('https://oninaustria.vercel.app');
+const canonical = new URL(Astro.url.pathname.replace(/\/$/, '') || '/', base).href;
+const ogImage = new URL('/og.png', base).href;
+
+// Set before first paint, so the page never flashes the wrong theme (and the right background artwork shows). Its hash goes into the CSP.
+const themeInit =
+  "(function(){var d=document.documentElement,t=null,m=window.matchMedia,c=navigator.connection;try{t=localStorage.getItem('theme')}catch(e){}if(t!=='light'&&t!=='dark'){t=m&&m('(prefers-color-scheme: light)').matches?'light':'dark'}d.dataset.theme=t;d.dataset.motion=(m&&m('(prefers-reduced-motion: reduce)').matches)||(c&&c.saveData)?'static':'live'})();";
+Astro.csp?.insertScriptHash(`sha256-${createHash('sha256').update(themeInit).digest('base64')}`);
+
+const home = new URL('/', base).href;
+const jsonLd = structuredData
+  ? JSON.stringify({
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'Person',
+          '@id': `${home}#person`,
+          name: site.name,
+          alternateName: site.altName,
+          jobTitle: site.jobTitle,
+          url: home,
+          image: ogImage,
+          sameAs: Object.values(site.social),
+          alumniOf: { '@type': 'CollegeOrUniversity', name: site.education.school },
+          address: { '@type': 'PostalAddress', addressCountry: 'PH' },
+        },
+        {
+          '@type': 'ProfessionalService',
+          '@id': `${home}#service`,
+          name: `${site.name} · Custom software development`,
+          alternateName: `${site.altName} · Custom software development`,
+          url: home,
+          image: ogImage,
+          founder: { '@id': `${home}#person` },
+          address: { '@type': 'PostalAddress', addressCountry: 'PH' },
+          areaServed: 'Worldwide',
+          openingHours: 'Mo-Fr 07:00-18:00',
+          makesOffer: packages.map((p) => ({
+            '@type': 'Offer',
+            name: p.title,
+            description: p.summary,
+            priceSpecification: { '@type': 'PriceSpecification', minPrice: p.from, priceCurrency: 'PHP' },
+          })),
+        },
+        {
+          '@type': 'WebSite',
+          '@id': `${home}#website`,
+          url: home,
+          name: site.name,
+          alternateName: site.altName,
+          inLanguage: 'en',
+          publisher: { '@id': `${home}#person` },
+        },
+      ],
+    }).replace(/</g, '\\u003c')
+  : '';
+const umamiDomains = [base.host, 'oninaustria.vercel.app'].filter((v, i, a) => a.indexOf(v) === i).join(',');
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <meta name="theme-color" content="#0B1020" />
+    <meta name="color-scheme" content="dark light" />
+    <script is:inline set:html={themeInit} />
+    <link rel="preload" href="/fonts/plus-jakarta-sans-var.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="sitemap" href="/sitemap.xml" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`${site.name}, ${site.jobTitle}`} />
+    <meta property="og:locale" content="en_PH" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    {jsonLd && <script type="application/ld+json" is:inline set:html={jsonLd} />}
+    {
+      PUBLIC_UMAMI_WEBSITE_ID && (
+        <script
+          is:inline
+          defer
+          src="https://cloud.umami.is/script.js"
+          data-website-id={PUBLIC_UMAMI_WEBSITE_ID}
+          data-domains={umamiDomains}
+          data-do-not-track="true"
+        />
+      )
+    }
+  </head>
+  <body>
+    <Sprite />
+    <a class="skip" href="#main">Skip to content</a>
+    <Background />
+    <Header current={current} />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <Footer />
+    <Chat />
+  </body>
+</html>

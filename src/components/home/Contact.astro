@@ -1,0 +1,135 @@
+---
+import Icon from '../Icon.astro';
+import BrandIcon from '../BrandIcon.astro';
+import { site, mailto } from '../../data/site';
+import { projectTypes, budgets, timelines, limits } from '../../data/form';
+import { faq } from '../../data/faq';
+---
+
+<section class="sec" id="contact" aria-labelledby="contact-title">
+  <div class="wrap">
+    <div class="contact-grid">
+      <div>
+        <h2 id="contact-title" class="marker-h"><span class="marker">Tell me what you need. I’ll tell you what it takes.</span></h2>
+        <p data-guard>
+          A rough idea is enough to start. Web app, mobile app or AI tool: send me the details and I’ll reply in writing {site.reply}, with a
+          first estimate or the questions I need to price it properly.
+        </p>
+        <ul class="channels">
+          <li>
+            <a class="channel" href={mailto}>
+              <Icon name="mail" />
+              <span><b>{site.email}</b><span>Email: best for details, files and references</span></span>
+            </a>
+          </li>
+          <li>
+            <a class="channel" href={site.messenger}>
+              <Icon name="chat" />
+              <span><b>Messenger</b><span>Best for quick questions</span></span>
+            </a>
+          </li>
+        </ul>
+        <div class="socials">
+          <a class="btn-o btn-sm" href={site.social.facebook}><span class="chip-ic"><BrandIcon slug="facebook" /></span>Facebook</a>
+          <a class="btn-o btn-sm" href={site.social.linkedin}><Icon name="linkedin" />LinkedIn</a>
+          <a class="btn-o btn-sm" href={site.social.github}><span class="chip-ic"><BrandIcon slug="github" /></span>GitHub</a>
+        </div>
+        <p class="hours" data-guard>
+          {site.location} · Working remotely with clients anywhere<br />
+          Replies {site.hours.short} (UTC+8)
+        </p>
+      </div>
+
+      <div class="card form-card">
+        <h3>Send me the details</h3>
+        <p class="mut">A few quick answers, so my first reply is specific to your project, not a template.</p>
+        <form class="form" data-inquiry novalidate>
+          <div class="fld">
+            <label for="f-who"><span class="num" aria-hidden="true">1</span>Who is this for?</label>
+            <p class="hint" id="h-who">Your business and what it does, or “my thesis project”</p>
+            <input id="f-who" name="who" autocomplete="organization" required maxlength={limits.who} aria-describedby="h-who e-who" />
+            <p class="err" id="e-who"></p>
+          </div>
+          <div class="fld">
+            <label for="f-what"><span class="num" aria-hidden="true">2</span>What would you like built?</label>
+            <select id="f-what" name="what" required aria-describedby="e-what">
+              <option value="">Choose one</option>
+              {projectTypes.map((o) => <option value={o.value}>{o.label}</option>)}
+            </select>
+            <p class="err" id="e-what"></p>
+          </div>
+          <div class="fld">
+            <label for="f-budget"><span class="num" aria-hidden="true">3</span>Budget</label>
+            <select id="f-budget" name="budget" required aria-describedby="e-budget">
+              <option value="">Choose one</option>
+              {budgets.map((o) => <option value={o.value}>{o.label}</option>)}
+            </select>
+            <p class="err" id="e-budget"></p>
+          </div>
+          <div class="fld">
+            <label for="f-when"><span class="num" aria-hidden="true">4</span>When do you need it?</label>
+            <select id="f-when" name="when" required aria-describedby="e-when">
+              <option value="">Choose one</option>
+              {timelines.map((o) => <option value={o.value}>{o.label}</option>)}
+            </select>
+            <p class="err" id="e-when"></p>
+          </div>
+          <div class="fld" data-date hidden>
+            <label for="f-date">Your fixed date</label>
+            <input id="f-date" name="date" type="date" aria-describedby="e-date" />
+            <p class="err" id="e-date"></p>
+          </div>
+          <div class="two">
+            <div class="fld">
+              <label for="f-name"><span class="num" aria-hidden="true">5</span>Your name</label>
+              <input id="f-name" name="name" autocomplete="name" required maxlength={limits.name} aria-describedby="e-name" />
+              <p class="err" id="e-name"></p>
+            </div>
+            <div class="fld">
+              <label for="f-email">Email</label>
+              <input id="f-email" name="email" type="email" autocomplete="email" required maxlength={limits.email} aria-describedby="h-email e-email" />
+              <p class="hint" id="h-email">Where I’ll send my reply</p>
+              <p class="err" id="e-email"></p>
+            </div>
+          </div>
+          <div class="notes" data-notes hidden>
+            <p><b>From your chat with the assistant</b></p>
+            <p data-notes-text></p>
+            <button class="btn-o btn-sm" type="button" data-notes-remove>Remove this note</button>
+          </div>
+          <div class="hp" aria-hidden="true">
+            <label for="f-website">Leave this field empty</label>
+            <input id="f-website" name="website" tabindex="-1" autocomplete="off" />
+          </div>
+          <div class="ts" data-ts></div>
+          <p class="consent">I’ll use these details only to reply about your project. See the <a href="/privacy">Privacy page</a>.</p>
+          <div>
+            <button class="btn" type="submit">Send my project details <Icon name="arrow" /></button>
+          </div>
+          <div data-status></div>
+        </form>
+        <noscript>
+          <p class="mut">The form needs JavaScript. Email me instead at <a href={mailto}>{site.email}</a>.</p>
+        </noscript>
+      </div>
+    </div>
+
+    <div class="faq">
+      <h3 id="faq-title" data-guard>Frequently asked questions</h3>
+      <div class="faq-list">
+        {
+          faq.map((f) => (
+            <details>
+              <summary>{f.q}</summary>
+              <p>{f.a}</p>
+            </details>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import '../../scripts/form';
+</script>

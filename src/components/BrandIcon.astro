@@ -1,0 +1,14 @@
+---
+/** A brand mark from Simple Icons, rendered at build time in the current text colour. */
+import * as icons from 'simple-icons';
+
+interface Props {
+  slug: string;
+}
+const { slug } = Astro.props;
+const key = `si${slug[0].toUpperCase()}${slug.slice(1)}` as keyof typeof icons;
+const icon = icons[key] as { path: string } | undefined;
+if (!icon) throw new Error(`Unknown Simple Icons slug: ${slug}`);
+---
+
+<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d={icon.path}></path></svg>

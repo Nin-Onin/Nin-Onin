@@ -1,0 +1,28 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { site, sections } from '../data/site';
+---
+
+<Base title={`Page not found · ${site.name}`} description="This page doesn't exist." noindex>
+  <div class="sec nf">
+    <div class="wrap" data-guard>
+      <h1>This page doesn’t exist.</h1>
+      <p>The site has four parts: Home, About, Works and Contact.</p>
+      <ul>
+        {
+          sections.map((s) => (
+            <li>
+              <a class="btn-o" href={`/#${s.id}`}>
+                {s.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <p>
+        <a class="btn" href="/#contact" data-umami-event="cta_click" data-umami-event-where="404">Tell me about your project <Icon name="arrow" /></a>
+      </p>
+    </div>
+  </div>
+</Base>

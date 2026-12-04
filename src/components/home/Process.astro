@@ -1,0 +1,27 @@
+---
+import { steps } from '../../data/offer';
+---
+
+<section class="sec" aria-labelledby="process-title">
+  <div class="wrap">
+    <div class="sec-head" data-guard>
+      <h2 id="process-title">How I work</h2>
+      <p>Four steps, in writing, so you always know what happens next and what it costs.</p>
+    </div>
+    <ol class="steps">
+      {
+        steps.map((s, i) => (
+          <li class="card step">
+            <h3>
+              <span class="num" aria-hidden="true">
+                {i + 1}
+              </span>
+              {s.title}
+            </h3>
+            <p class="mut">{s.text}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>

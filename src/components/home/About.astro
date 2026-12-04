@@ -1,0 +1,144 @@
+---
+import { Image, getImage } from 'astro:assets';
+import Icon from '../Icon.astro';
+import BrandIcon from '../BrandIcon.astro';
+import grad1 from '../../assets/people/graduation-1.jpg';
+import grad2 from '../../assets/people/graduation-2.jpg';
+import { site } from '../../data/site';
+import { stack } from '../../data/stack';
+import { certificates } from '../../data/certificates';
+
+const photos = [
+  { src: grad1, alt: 'Niño Austria in his Visayas State University toga, smiling and holding his graduation cap' },
+  { src: grad2, alt: 'Niño Austria in his toga and graduation cap' },
+];
+
+// Full-size versions for the lightbox.
+const full = await Promise.all(certificates.map((c) => getImage({ src: c.image, width: c.image.width, format: 'webp' })));
+---
+
+<section class="sec" id="about" aria-labelledby="about-title">
+  <div class="wrap">
+    <div class="about-grid">
+      <div>
+        <div class="switch" data-carousel data-wrap>
+          <div class="switch-track" data-track tabindex="0" role="group" aria-label="Graduation photos. Use the arrow keys or the buttons to switch.">
+            {
+              photos.map((p, i) => (
+                <figure class="switch-slide" aria-label={`Photo ${i + 1} of ${photos.length}`}>
+                  <Image src={p.src} alt={p.alt} widths={[360, 480, 720, 920]} sizes="(min-width: 900px) 440px, 92vw" />
+                </figure>
+              ))
+            }
+          </div>
+          <button class="icon-btn switch-next-over" type="button" data-next tabindex="-1" aria-hidden="true"><Icon name="next" /></button>
+          <div class="switch-ctl">
+            <p class="count" aria-live="polite"><span data-count>1</span> of {photos.length}</p>
+            <div class="pair">
+              <button class="icon-btn" type="button" data-prev aria-label="Previous photo"><Icon name="prev" /></button>
+              <button class="icon-btn" type="button" data-next aria-label="Next photo"><Icon name="next" /></button>
+            </div>
+          </div>
+        </div>
+        <p class="edu" data-guard>{site.education.school} · {site.education.degree} · {site.education.place}</p>
+        <p class="cred" data-guard>
+          <span class="ck"><Icon name="check" /></span>
+          {site.education.credential}
+        </p>
+      </div>
+
+      <div class="bio">
+        <h2 id="about-title" data-guard>About me</h2>
+        <div data-guard>
+          <p>
+            I’m a Computer Science graduate specializing in software development and AI/machine learning engineering. I build
+            end-to-end applications and deploy intelligent systems that solve real problems.
+          </p>
+          <p>
+            My thesis put a leaf-disease model on an offline Android phone at 98.13% accuracy. I turn data-driven ideas into reliable,
+            easy-to-use products, and you work with me directly, from the first message to handover.
+          </p>
+        </div>
+
+        <div class="stack">
+          {
+            stack.map((g) => (
+              <div>
+                <h3 data-guard>{g.group}</h3>
+                <ul class="chips">
+                  {g.items.map((it) => (
+                    <li>
+                      {it.icon ? (
+                        <span class="chip-ic">
+                          <BrandIcon slug={it.icon} />
+                        </span>
+                      ) : (
+                        <span class="chip-ic chip-tile" aria-hidden="true">
+                          {'tile' in it ? it.tile : ''}
+                        </span>
+                      )}
+                      {it.name}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+
+    <div class="certs" data-carousel>
+      <h3 data-guard>Certifications</h3>
+      <div class="card">
+        <div class="certs-track" data-track tabindex="0" role="group" aria-label="Certifications. Use the arrow keys or the buttons to move between them.">
+          {
+            certificates.map((c, i) => (
+              <figure class="cert" aria-label={`Certificate ${i + 1} of ${certificates.length}`}>
+                <div class="cert-img">
+                  <Image src={c.image} alt="" widths={[320, 480, c.image.width]} sizes="(min-width: 720px) 45vw, 88vw" loading="lazy" />
+                </div>
+                <figcaption>
+                  <h4>{c.title}</h4>
+                  <p class="mut">
+                    {c.issuer} · {c.date}
+                  </p>
+                  {c.note && <p class="mut">{c.note}</p>}
+                  <button
+                    class="btn-o btn-sm"
+                    type="button"
+                    data-view
+                    data-src={full[i].src}
+                    data-w={full[i].attributes.width ?? c.image.width}
+                    data-h={full[i].attributes.height ?? c.image.height}
+                    data-title={c.title}
+                    data-alt={`Certificate: ${c.title}, ${c.issuer}, ${c.date}`}
+                  >
+                    <Icon name="view" /> View certificate
+                  </button>
+                </figcaption>
+              </figure>
+            ))
+          }
+        </div>
+        <div class="certs-ctl">
+          <p class="count" aria-live="polite"><span data-count>1</span> of {certificates.length}</p>
+          <button class="icon-btn" type="button" data-prev aria-label="Previous certificate"><Icon name="prev" /></button>
+          <button class="icon-btn" type="button" data-next aria-label="Next certificate"><Icon name="next" /></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <dialog class="lightbox" aria-labelledby="lb-title" data-lightbox>
+    <div class="lightbox-hd">
+      <h2 id="lb-title" data-lb-title>Certificate</h2>
+      <button class="icon-btn" type="button" data-lb-close aria-label="Close"><Icon name="close" /></button>
+    </div>
+    <div class="lightbox-body"><img src="data:," alt="" width="640" height="453" decoding="async" /></div>
+  </dialog>
+</section>
+
+<script>
+  import '../../scripts/carousel';
+</script>

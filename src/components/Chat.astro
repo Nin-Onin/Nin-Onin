@@ -1,0 +1,63 @@
+---
+/**
+ * "Niño's AI assistant". The launcher is a tiny inline button; the panel's code loads on first use.
+ * It never opens by itself and never makes a sound.
+ */
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import avatar from '../assets/people/avatar.jpg';
+
+const quick = ['What can you build?', 'How much does it cost?', 'How does it work?', 'Talk to Niño'];
+---
+
+<button class="chat-launch" type="button" aria-haspopup="dialog" aria-controls="chat" data-chat-open>
+  <span class="chat-pill" aria-hidden="true"><span data-chat-type>Ask about my services</span></span>
+  <span class="chat-av">
+    <Image src={avatar} alt="" width={56} height={56} densities={[1, 2]} loading="lazy" />
+    <span class="chat-ai" aria-hidden="true">AI</span>
+  </span>
+  <span class="sr-only">Open Niño’s AI assistant</span>
+</button>
+
+<dialog class="chat-panel" id="chat" aria-labelledby="chat-title" aria-describedby="chat-desc" data-chat>
+  <div class="chat-hd">
+    <Image src={avatar} alt="" width={40} height={40} densities={[1, 2]} loading="lazy" />
+    <div>
+      <h2 id="chat-title">Niño’s AI assistant</h2>
+      <p id="chat-desc">An AI that answers questions about services, prices and timelines</p>
+    </div>
+    <button class="icon-btn" type="button" data-chat-close aria-label="Close the assistant"><Icon name="close" /></button>
+  </div>
+
+  <div class="chat-log" data-chat-log aria-live="off">
+    <p class="msg msg-a">
+      Hi! I’m Niño’s AI assistant. I can tell you what he builds, his “from” prices, how a project works, and how to reach him.
+      What are you planning?
+    </p>
+  </div>
+
+  <div class="chat-quick" data-chat-quick>
+    {quick.map((q) => <button type="button" data-q={q}>{q}</button>)}
+  </div>
+
+  <div class="chat-handoff" data-chat-handoff hidden>
+    <button class="btn" type="button" data-chat-send-details>Send my project details <Icon name="arrow" /></button>
+  </div>
+
+  <form class="chat-form" data-chat-form>
+    <label class="sr-only" for="chat-input">Your message to the assistant</label>
+    <textarea class="chat-input" id="chat-input" rows="1" maxlength="500" placeholder="Ask about services or prices" data-chat-input></textarea>
+    <button class="btn" type="submit" aria-label="Send message"><Icon name="arrow" /></button>
+  </form>
+  <div class="chat-meta"><span data-chat-count>0 / 500</span><span data-chat-left></span></div>
+  <div class="chat-ts" data-chat-ts></div>
+  <p class="chat-disc">
+    AI can make mistakes. For a quote, send me your project details. Messages are processed by an AI provider (Anthropic) and not
+    stored by me. Please don’t share passwords or payment details. <a href="/privacy#assistant">Privacy</a>
+  </p>
+  <p class="sr-only" aria-live="polite" data-chat-announce></p>
+</dialog>
+
+<script>
+  import '../scripts/chat/launcher';
+</script>

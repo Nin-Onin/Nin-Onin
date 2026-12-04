@@ -1,0 +1,66 @@
+---
+import { Image } from 'astro:assets';
+import Icon from '../Icon.astro';
+import { projects } from '../../data/projects';
+
+const icon = { demo: 'download', repo: 'external', paper: 'external', data: 'external', contact: 'arrow' } as const;
+---
+
+<section class="sec" id="works" aria-labelledby="works-title">
+  <div class="wrap">
+    <div class="sec-head" data-guard>
+      <h2 id="works-title">Works</h2>
+      <p>Real projects with measured results. Three have full case studies.</p>
+    </div>
+    <div class="works">
+      {
+        projects.map((p, i) => {
+          const main = p.links[0];
+          return (
+            <article class="card work" aria-labelledby={`w-${p.slug}`}>
+              <div class="media">
+                <Image
+                  src={p.cover}
+                  alt={p.coverAlt}
+                  widths={[480, 720, 960, 1200]}
+                  sizes={i === projects.length - 1 ? '(min-width: 768px) 560px, 92vw' : '(min-width: 1120px) 540px, (min-width: 768px) 46vw, 92vw'}
+                  loading="lazy"
+                />
+                {p.badge && <span class="badge">{p.badge}</span>}
+              </div>
+              <h3 id={`w-${p.slug}`}>{p.name}</h3>
+              <p class="result">{p.oneLine}</p>
+              <p class="role mut">
+                {p.role} · {p.timeline}
+              </p>
+              <div class="actions">
+                <a
+                  class="btn-o btn-sm"
+                  href={main.href}
+                  {...(main.kind === 'contact' ? { 'data-preselect': 'mobile' } : {})}
+                  data-umami-event={main.kind === 'contact' ? 'cta_click' : undefined}
+                  data-umami-event-where={main.kind === 'contact' ? `work-${p.slug}` : undefined}
+                >
+                  <Icon name={icon[main.kind]} />
+                  {main.label}
+                  <span class="sr-only">: {p.name}</span>
+                </a>
+                {p.caseStudy && (
+                  <a class="btn-o btn-sm" href={`/works/${p.slug}`}>
+                    Case study <Icon name="arrow" />
+                    <span class="sr-only">: {p.name}</span>
+                  </a>
+                )}
+              </div>
+              <ul class="tags" aria-label="Tech used">
+                {p.tags.map((t) => (
+                  <li>{t}</li>
+                ))}
+              </ul>
+            </article>
+          );
+        })
+      }
+    </div>
+  </div>
+</section>

@@ -1,0 +1,85 @@
+---
+import Base from '../layouts/Base.astro';
+import { site, mailto } from '../data/site';
+
+const updated = '4 December 2026';
+---
+
+<Base title={`Privacy · ${site.name}`} description="How this website collects, uses and protects your details, written with the Philippine Data Privacy Act in mind.">
+  <div class="sec">
+    <div class="wrap">
+      <article class="card prose">
+        <h1>Privacy notice</h1>
+        <p class="mut">Last updated {updated}. Written in plain language with the Data Privacy Act of 2012 (Republic Act 10173) in mind.</p>
+
+        <h2>Who I am</h2>
+        <p>
+          This website belongs to {site.name}, a freelance software developer in the {site.location}. I decide how the details you share here
+          are used, and I’m the person to contact about them: <a href={mailto}>{site.email}</a>.
+        </p>
+
+        <h2>What I collect, and why</h2>
+        <ul>
+          <li>
+            <b>The project form.</b> Who the project is for, what you’d like built, your budget and deadline, your name and email, and any
+            note carried over from the assistant. I use them only to reply to you and to prepare a quote.
+          </li>
+          <li id="assistant">
+            <b>The AI assistant.</b> Your messages are sent to Anthropic, the AI provider, to write the replies. I don’t store the
+            conversation. I only count how many chats are opened and how many are handed over to the form. Please don’t share passwords,
+            payment details or ID numbers in the chat.
+          </li>
+          <li>
+            <b>Spam and abuse protection.</b> Cloudflare Turnstile checks that a person, not a bot, is using the form or the assistant. Your
+            IP address is used briefly to limit repeated requests; those counters expire within a day.
+          </li>
+          <li>
+            <b>Analytics.</b> Umami counts page views and a few events (button clicks, form sends, assistant opens) without cookies and
+            without identifying you.
+          </li>
+          <li><b>Hosting.</b> Vercel, which hosts this site, keeps standard request logs for a short time for security and reliability.</li>
+        </ul>
+
+        <h2>Why I’m allowed to use them</h2>
+        <p>
+          I process your details because you ask me to: to answer your inquiry and to take steps toward a contract with you. I also have a
+          legitimate interest in keeping this website secure and free of spam.
+        </p>
+
+        <h2>Who handles them for me</h2>
+        <p>
+          These services process details on my behalf, under their own data-protection terms: Vercel (hosting), Cloudflare (Turnstile), Resend
+          (email delivery), Notion (where I keep inquiries), Anthropic (the AI assistant), Umami (analytics) and Upstash (short-lived counters
+          for rate limits). Some of them store data outside the Philippines. I don’t sell your details or share them with anyone else.
+        </p>
+
+        <h2>How long I keep them</h2>
+        <ul>
+          <li>Inquiries: 24 months after our last contact, then deleted. Sooner if you ask.</li>
+          <li>Assistant conversations: not stored by me.</li>
+          <li>Rate-limit counters: up to one day.</li>
+          <li>Analytics: counts only, with nothing that identifies you.</li>
+        </ul>
+
+        <h2>Your rights</h2>
+        <p>
+          You can ask to see the details I hold about you, correct them, delete them, object to how I use them, or get a copy. Email
+          <a href={mailto}>{site.email}</a> and I’ll reply {site.reply}. You can also complain to the National Privacy Commission at
+          <a href="https://privacy.gov.ph">privacy.gov.ph</a>.
+        </p>
+
+        <h2>Security</h2>
+        <p>
+          The site runs only over HTTPS. Keys for the email, assistant and other services stay on the server, never in your browser, and only I
+          can see the inquiries.
+        </p>
+
+        <h2>Children</h2>
+        <p>The form is meant for adults. If you’re under 18, please ask a parent or guardian to contact me.</p>
+
+        <h2>Changes</h2>
+        <p>When anything changes, I update this page and the date at the top.</p>
+      </article>
+    </div>
+  </div>
+</Base>

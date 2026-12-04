@@ -1,0 +1,139 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import { featured, learningCurves, type Project } from '../../data/projects';
+import { site } from '../../data/site';
+
+export const getStaticPaths = (() => featured.map((p) => ({ params: { slug: p.slug }, props: { p } }))) satisfies GetStaticPaths;
+
+const { p } = Astro.props as { p: Project & { caseStudy: NonNullable<Project['caseStudy']> } };
+const cs = p.caseStudy;
+const icon = { demo: 'download', repo: 'external', paper: 'external', data: 'external', contact: 'arrow' } as const;
+const ctaType = p.slug === 'phytoscan' ? 'ai' : p.slug === 'vanguard-ckc' ? 'mobile' : 'system';
+---
+
+<Base title={`${p.name} case study · ${site.name}`} description={`${cs.summary} ${p.oneLine}`} current="works">
+  <article>
+    <header class="cs-hero">
+      <div class="wrap">
+        <p class="crumb" data-guard><a href="/#works">Works</a> / {p.name}</p>
+        {p.badge && <p><span class="badge">{p.badge}</span></p>}
+        <h1 data-guard>{p.name}</h1>
+        <p class="lead" data-guard>{cs.summary}</p>
+      </div>
+    </header>
+
+    <div class="wrap">
+      <figure class="cs-cover">
+        <div class="media">
+          <Image src={p.cover} alt={p.coverAlt} widths={[640, 960, 1280, 1600]} sizes="(min-width: 1120px) 1120px, 92vw" loading="eager"
+        fetchpriority="high"
+        decoding="async" />
+        </div>
+      </figure>
+    </div>
+
+    <div class="sec">
+      <div class="wrap cs-grid">
+        <div class="cs-main">
+          <section class="card" aria-labelledby="cs-problem">
+            <h2 id="cs-problem">Problem</h2>
+            <p>{cs.problem}</p>
+          </section>
+          <section class="card" aria-labelledby="cs-built">
+            <h2 id="cs-built">What I built</h2>
+            <ul>{cs.built.map((b) => <li>{b}</li>)}</ul>
+          </section>
+          <section class="card" aria-labelledby="cs-result">
+            <h2 id="cs-result">Result</h2>
+            <ul>{cs.result.map((r) => <li>{r}</li>)}</ul>
+            {cs.note && <p class="mut">{cs.note}</p>}
+          </section>
+        </div>
+
+        <aside class="card cs-side" aria-label="Project facts">
+          <dl class="facts">
+            <div>
+              <dt>My role</dt>
+              <dd>{cs.role}</dd>
+            </div>
+            <div>
+              <dt>Timeline</dt>
+              <dd>{cs.timeline}</dd>
+            </div>
+            <div>
+              <dt>Live link</dt>
+              <dd>
+                <ul class="links">
+                  {
+                    p.links.map((l) => (
+                      <li>
+                        <a class="btn-o btn-sm" href={l.href} {...(l.kind === 'contact' ? { 'data-umami-event': 'cta_click', 'data-umami-event-where': `case-${p.slug}` } : {})}>
+                          <Icon name={icon[l.kind]} />
+                          {l.label}
+                        </a>
+                      </li>
+                    ))
+                  }
+                </ul>
+              </dd>
+            </div>
+            <div>
+              <dt>Tech tags</dt>
+              <dd>
+                <ul class="tags">{p.tags.map((t) => <li>{t}</li>)}</ul>
+              </dd>
+            </div>
+          </dl>
+        </aside>
+      </div>
+    </div>
+
+    {
+      cs.gallery.length > 0 && (
+        <section class="sec" aria-labelledby="cs-gallery">
+          <div class="wrap">
+            <h2 id="cs-gallery" data-guard>
+              Screens
+            </h2>
+            <ul class:list={['gallery', cs.galleryKind === 'phone' ? 'gallery-phone' : 'gallery-wide']}>
+              {cs.gallery.map((g) => (
+                <li class="card">
+                  <figure>
+                    <Image
+                      src={g.src}
+                      alt={g.alt}
+                      widths={cs.galleryKind === 'phone' ? [240, 360, 480] : [480, 720, 960]}
+                      sizes={cs.galleryKind === 'phone' ? '(min-width: 720px) 250px, 44vw' : '(min-width: 720px) 520px, 88vw'}
+                      loading="lazy"
+                    />
+                    <figcaption>{g.caption}</figcaption>
+                  </figure>
+                </li>
+              ))}
+            </ul>
+            {p.slug === 'phytoscan' && (
+              <figure class="card cs-figure">
+                <Image src={learningCurves.src} alt={learningCurves.alt} widths={[640, 960, 1280, 1800]} sizes="(min-width: 1120px) 1070px, 88vw" loading="lazy" />
+                <figcaption class="hint">{learningCurves.caption}</figcaption>
+              </figure>
+            )}
+          </div>
+        </section>
+      )
+    }
+
+    <section class="sec" aria-labelledby="cs-next">
+      <div class="wrap">
+        <div class="card end-cta">
+          <h2 id="cs-next">Need something like this?</h2>
+          <a class="btn" href={`/?type=${ctaType}#contact`} data-umami-event="cta_click" data-umami-event-where={`case-end-${p.slug}`}>
+            Tell me about your project <Icon name="arrow" />
+          </a>
+        </div>
+      </div>
+    </section>
+  </article>
+</Base>

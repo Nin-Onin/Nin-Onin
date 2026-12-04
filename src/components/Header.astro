@@ -1,0 +1,72 @@
+---
+import Icon from './Icon.astro';
+import { site, sections } from '../data/site';
+
+interface Props {
+  /** Section to mark as current on pages other than home (for example "works" on a case study). */
+  current?: string;
+}
+const { current } = Astro.props;
+const isHome = Astro.url.pathname === '/';
+const href = (id: string) => (isHome ? `#${id}` : `/#${id}`);
+---
+
+<header class="hdr">
+  <div class="wrap hdr-in">
+    <a class="brand" href={isHome ? '#home' : '/'}>
+      <svg aria-hidden="true" focusable="false"><use href="#logo"></use></svg>
+      <span class="brand-name">{site.name}</span>
+    </a>
+
+    <nav class="nav" aria-label="Main" data-nav>
+      {
+        sections.map((s) => (
+          <a href={href(s.id)} data-section={s.id} aria-current={current === s.id ? 'true' : undefined}>
+            {s.label}
+          </a>
+        ))
+      }
+      <span class="nav-line" aria-hidden="true"></span>
+    </nav>
+
+    <div class="hdr-act">
+      <button class="icon-btn theme-btn" type="button" data-theme-toggle aria-label="Switch to light theme">
+        <Icon name="theme" />
+      </button>
+      <a class="btn btn-sm" href={href('contact')} data-umami-event="cta_click" data-umami-event-where="header">Connect Me</a>
+      <button class="icon-btn menu-btn" type="button" aria-expanded="false" aria-controls="menu" data-menu-btn>
+        <Icon name="menu" />
+        <span class="sr-only">Menu</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="menu" id="menu" hidden data-menu>
+    <div class="wrap">
+      <nav aria-label="Main (mobile)" data-nav>
+        <ul>
+          {
+            sections.map((s) => (
+              <li>
+                <a href={href(s.id)} data-section={s.id} aria-current={current === s.id ? 'true' : undefined}>
+                  {s.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+      <div class="theme-row">
+        <span>Theme</span>
+        <button class="btn-o btn-sm" type="button" data-theme-toggle aria-label="Switch to light theme">
+          <Icon name="theme" /><span data-theme-label>Light theme</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<script>
+  import '../scripts/nav';
+  import '../scripts/theme';
+</script>

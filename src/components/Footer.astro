@@ -1,0 +1,43 @@
+---
+import Icon from './Icon.astro';
+import { site, sections } from '../data/site';
+
+const isHome = Astro.url.pathname === '/';
+const href = (id: string) => (isHome ? `#${id}` : `/#${id}`);
+const year = new Date().getFullYear();
+---
+
+<footer class="ftr">
+  <div class="wrap">
+    <div class="ftr-top">
+      <a class="brand" href={isHome ? '#home' : '/'}>
+        <svg aria-hidden="true" focusable="false"><use href="#logo"></use></svg>
+        <span>{site.name}</span>
+      </a>
+      <nav class="nav" aria-label="Footer" data-nav>
+        {sections.map((s) => <a href={href(s.id)} data-section={s.id}>{s.label}</a>)}
+        <span class="nav-line" aria-hidden="true"></span>
+      </nav>
+      <p class="ftr-title">{site.jobTitle} · {site.location}</p>
+    </div>
+
+    <div class="ftr-cta">
+      <p>Have a project in mind?</p>
+      <a class="btn" href={href('contact')} data-umami-event="cta_click" data-umami-event-where="footer">
+        Tell me about your project <Icon name="arrow" />
+      </a>
+    </div>
+
+    <div class="ftr-bottom">
+      <a href="/privacy">Privacy</a>
+      <span aria-hidden="true">·</span>
+      <a href="/terms">Terms</a>
+      <span>© {year} {site.name}</span>
+      <span class="spacer"></span>
+      <button class="btn-o btn-sm" type="button" data-bg-toggle hidden>
+        <span data-bg-icon><Icon name="pause" /></span>
+        <span data-bg-label>Pause background</span>
+      </button>
+    </div>
+  </div>
+</footer>

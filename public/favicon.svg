@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="Niño Austria monogram">
+  <defs>
+    <linearGradient id="m" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F7F8FB"/>
+      <stop offset=".45" stop-color="#C9CED8"/>
+      <stop offset=".6" stop-color="#9AA3B2"/>
+      <stop offset="1" stop-color="#E3E6EC"/>
+    </linearGradient>
+  </defs>
+  <rect width="100" height="100" rx="22" fill="#0B1020"/>
+  <g fill="url(#m)" transform="translate(11 27.4) scale(.1405) translate(-235 -150)">
+    <path d="M235 178h55v277h-55z"/>
+    <path d="M235 178h55l130 277h-55z"/>
+    <path d="M418 150h52v137l-52 113z"/>
+    <path d="M405 455h58l140-305h-58z"/>
+    <path d="M488 455h58l128-280h-58z"/>
+    <path d="M620 175h58l115 280h-58z"/>
+    <path d="M575 335h135v50h-135z"/>
+    <path d="M232 142h18v18h-18zM634 142h18v18h-18z"/>
+  </g>
+</svg>

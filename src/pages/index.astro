@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/home/Hero.astro';
+import Proof from '../components/home/Proof.astro';
+import Process from '../components/home/Process.astro';
+import Packages from '../components/home/Packages.astro';
+import About from '../components/home/About.astro';
+import Works from '../components/home/Works.astro';
+import Contact from '../components/home/Contact.astro';
+import { site } from '../data/site';
+---
+
+<Base
+  title={`${site.name} · Custom software for small businesses and students`}
+  description={site.description}
+  structuredData
+>
+  <Hero />
+  <Proof />
+  <Process />
+  <Packages />
+  <About />
+  <Works />
+  <Contact />
+</Base>

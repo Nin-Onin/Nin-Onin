@@ -1,0 +1,32 @@
+---
+import { Image } from 'astro:assets';
+import Icon from '../Icon.astro';
+import { featured } from '../../data/projects';
+---
+
+<section class="sec" aria-labelledby="proof-title">
+  <div class="wrap">
+    <div class="sec-head" data-guard>
+      <h2 id="proof-title">Recent work</h2>
+      <p>Three projects, start to finish: a thesis app, a client app and a desktop system.</p>
+    </div>
+    <div class="proof">
+      {
+        featured.map((p) => (
+          <article class="card">
+            <div class="media">
+              <Image src={p.cover} alt={p.coverAlt} widths={[400, 640, 800]} sizes="(min-width: 768px) 33vw, 92vw" />
+              {p.badge && <span class="badge">{p.badge}</span>}
+            </div>
+            <h3>{p.name}</h3>
+            <p>{p.oneLine}</p>
+            <a class="btn-o btn-sm more" href={`/works/${p.slug}`}>
+              Read the case study <Icon name="arrow" />
+              <span class="sr-only">: {p.name}</span>
+            </a>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
