@@ -53,7 +53,7 @@ const portfolioData = {
       title: "PhytoScan",
       badge: "Undergraduate Thesis",
       date: "Dec 2025 – May 2026",
-      image: "assets/phytoscan.png",
+      image: "assets/phytoscan.jpg",
       alt: "PhytoScan app interface",
       desc: "Phytoplasma disease recognition for cassava — offline Android application.",
       tags: ["Python", "OpenCV", "NumPy", "Scikit-Learn", "Pre-Trained Models", "Keras", "TensorFlow", "TFLite", "Flutter", "Dart"],
