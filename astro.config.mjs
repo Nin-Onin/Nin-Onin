@@ -6,6 +6,10 @@ import vercel from '@astrojs/vercel';
 // PUBLIC_SITE_URL in the Vercel project (for example https://ninoaustria.com).
 const site = process.env.PUBLIC_SITE_URL || 'https://oninaustria.vercel.app';
 
+// The dev server injects CSS as inline <style> tags, which the CSP (correctly) blocks, so the
+// policy applies to builds only. Production pages always get it.
+const isDev = process.argv.includes('dev');
+
 export default defineConfig({
   site,
   output: 'static',
@@ -20,21 +24,23 @@ export default defineConfig({
     '/assets/Austria_Resume.pdf': '/',
   },
   security: {
-    csp: {
-      directives: [
-        "default-src 'self'",
-        "img-src 'self' data:",
-        "font-src 'self'",
-        "connect-src 'self' https://cloud.umami.is https://api-gateway.umami.dev",
-        'frame-src https://challenges.cloudflare.com',
-        "object-src 'none'",
-        "base-uri 'self'",
-        "form-action 'self'",
-      ],
-      scriptDirective: {
-        resources: ["'self'", 'https://challenges.cloudflare.com', 'https://cloud.umami.is'],
-      },
-    },
+    csp: isDev
+      ? false
+      : {
+          directives: [
+            "default-src 'self'",
+            "img-src 'self' data:",
+            "font-src 'self'",
+            "connect-src 'self' https://cloud.umami.is https://api-gateway.umami.dev",
+            'frame-src https://challenges.cloudflare.com',
+            "object-src 'none'",
+            "base-uri 'self'",
+            "form-action 'self'",
+          ],
+          scriptDirective: {
+            resources: ["'self'", 'https://challenges.cloudflare.com', 'https://cloud.umami.is'],
+          },
+        },
   },
   env: {
     schema: {
