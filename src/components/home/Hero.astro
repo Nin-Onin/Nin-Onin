@@ -1,46 +1,42 @@
 ---
-import { Image } from 'astro:assets';
 import Icon from '../Icon.astro';
-import profile from '../../assets/people/profile.jpg';
-import { site } from '../../data/site';
 import { promises } from '../../data/offer';
+
+const roles = ['Software Developer', 'AI/Machine Learning Engineer'];
 ---
 
 <section class="hero" id="home" aria-labelledby="hero-title">
   <div class="wrap hero-grid">
-    <div>
-      <h1 id="hero-title" class="tint" data-guard data-tint>I help small businesses and students get custom software, built end to end.</h1>
-      <p class="hero-sup" data-guard>
-        I design and build web apps, mobile apps and practical AI tools that replace scattered spreadsheets and manual work.
+    <h1 id="hero-title" class="tint" data-guard data-tint>I help small businesses and students get custom software, built end to end.</h1>
+    <p class="hero-sup" data-guard>
+      I design and build web apps, mobile apps and practical AI tools that replace scattered spreadsheets and manual work.
+    </p>
+    <div class="hero-side">
+      <p class="hero-hi" data-guard>Hi, I’m Niño</p>
+      <p class="hero-role" data-guard data-typed-line>
+        <span class="sr-only">Freelance {roles.join(' and ')}</span>
+        <span aria-hidden="true">Freelance <span data-typed data-words={roles.join('|')}>{roles[0]}</span><span
+            class="caret"
+            data-caret
+            hidden></span></span>
       </p>
       <a class="btn" href="#works" data-umami-event="cta_click" data-umami-event-where="hero">See my work <Icon name="arrow" /></a>
-      <ul class="ticks" data-guard>
-        {
-          promises.map((p) => (
-            <li>
-              <span class="ck">
-                <Icon name="check" />
-              </span>
-              {p}
-            </li>
-          ))
-        }
-      </ul>
     </div>
-    <figure class="hero-photo">
-      <Image
-        src={profile}
-        alt="Niño Austria in a dark suit and tie"
-        widths={[320, 480, 640, 725]}
-        sizes="(min-width: 900px) 400px, min(400px, 92vw)"
-        loading="eager"
-        fetchpriority="high"
-        decoding="async"
-      />
-      <figcaption class="hero-cap" data-guard>
-        <b>{site.name.toUpperCase()}</b>
-        <span>{site.heroCaption}</span>
-      </figcaption>
-    </figure>
+    <ul class="ticks" data-guard>
+      {
+        promises.map((p) => (
+          <li>
+            <span class="ck">
+              <Icon name="check" />
+            </span>
+            {p}
+          </li>
+        ))
+      }
+    </ul>
   </div>
 </section>
+
+<script>
+  import '../../scripts/typing';
+</script>

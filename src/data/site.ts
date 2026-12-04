@@ -3,7 +3,6 @@ export const site = {
   name: 'Niño Austria',
   altName: 'Nino Austria',
   jobTitle: 'Software Developer & AI/Machine Learning Engineer',
-  heroCaption: 'Freelance Software Developer (Web, Mobile, AI) · Philippines',
   description:
     'I help small businesses and students get custom software, built end to end: web apps, mobile apps and practical AI tools. Freelance software developer based in the Philippines.',
   location: 'Philippines',

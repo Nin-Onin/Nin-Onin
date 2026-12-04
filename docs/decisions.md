@@ -29,6 +29,13 @@ Approved on 4 December 2026 from the [plan](plan/index.html). Every decision sta
 | 23 | Reference-video extras | Eased light, bubbles drifting toward it, warm headline tint in dark mode; no white-hot glow behind text; warm light instead of blue-white. |
 | 24 | Assistant launcher | Your photo with an "AI" tag (no "online" dot); the prompt types once, in about a second. |
 
+## Changes after approval (5 December 2026)
+
+- **Header:** "Connect Me" removed. The theme toggle is a round button: a sun in dark mode, a moon in light mode.
+- **Hero, left column:** the supporting line is smaller (17px on desktop, 16px on phones, the minimum for body text) and uses the colour that 80% opacity gives. It's a solid colour, so it never blends into bright bubbles. "80% transparency" was read as 80% opacity: at 20% opacity the line would fall to about 1.6:1 contrast.
+- **Hero, right column:** the profile photo is gone. In its place: "Hi, I'm Niño", then "Freelance" followed by "Software Developer" and "AI/Machine Learning Engineer" typing in turn, then "See my work". On phones this block sits right after the supporting line, so the button stays on the first screen at 360×640.
+- **Pause control:** the typing loops for more than 5 seconds, so WCAG 2.2.2 requires a way to stop it. The footer button is now "Pause animations" and stops both the typing and the background. Visitors who prefer reduced motion see both titles, still. Screen readers hear "Freelance Software Developer and AI/Machine Learning Engineer" once.
+
 ## What staying on Vercel changes
 
 - **Plan.** You chose to stay on the free Hobby plan (4 December 2026). For the record, Vercel describes Hobby as for personal, non-commercial use and offers Pro (US$20 a month) for commercial sites. The code works the same on either plan.

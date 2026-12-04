@@ -61,7 +61,10 @@ async function sweep() {
         const sw = Math.min(cv.width - sx, Math.ceil((right - left) * scale));
         const sh = Math.min(cv.height - sy, Math.ceil((bottom - top) * scale));
         if (sw < 1 || sh < 1) continue;
-        const parts = (getComputedStyle(el).color.match(/[\d.]+/g) || []).map(Number);
+        const css = getComputedStyle(el).color;
+        // rgb(0-255) or color(srgb 0-1), which browsers return for color-mix()
+        let parts = (css.match(/[\d.]+/g) || []).map(Number);
+        if (css.startsWith('color(')) parts = parts.map((v, i) => (i < 3 ? v * 255 : v));
         const tinted = dark && (el.classList.contains('tint') || parts[3] === 0);
         const text = tinted ? lum(255, 227, 163) : lum(parts[0], parts[1], parts[2]);
         const d = ctx.getImageData(sx, sy, sw, sh).data;

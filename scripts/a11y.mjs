@@ -17,6 +17,12 @@ const failures = [];
 const consoleErrors = [];
 
 async function audit(page, label) {
+  // Render every section first, as after scrolling through the page. Otherwise axe can measure a
+  // content-visibility section in the instant before it is laid out and read the wrong background.
+  await page.evaluate(async () => {
+    document.querySelectorAll('.sec').forEach((s) => (s.style.contentVisibility = 'visible'));
+    await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+  });
   await page.addScriptTag({ url: `${site.url}/__axe.js` });
   const result = await page.evaluate(async (tags) => {
     // eslint-disable-next-line no-undef

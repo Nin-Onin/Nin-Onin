@@ -31,9 +31,8 @@ const href = (id: string) => (isHome ? `#${id}` : `/#${id}`);
 
     <div class="hdr-act">
       <button class="icon-btn theme-btn" type="button" data-theme-toggle aria-label="Switch to light theme">
-        <Icon name="theme" />
+        <Icon name="sun" class="i-sun" /><Icon name="moon" class="i-moon" />
       </button>
-      <a class="btn btn-sm" href={href('contact')} data-umami-event="cta_click" data-umami-event-where="header">Connect Me</a>
       <button class="icon-btn menu-btn" type="button" aria-expanded="false" aria-controls="menu" data-menu-btn>
         <Icon name="menu" />
         <span class="sr-only">Menu</span>
@@ -59,7 +58,7 @@ const href = (id: string) => (isHome ? `#${id}` : `/#${id}`);
       <div class="theme-row">
         <span>Theme</span>
         <button class="btn-o btn-sm" type="button" data-theme-toggle aria-label="Switch to light theme">
-          <Icon name="theme" /><span data-theme-label>Light theme</span>
+          <Icon name="sun" class="i-sun" /><Icon name="moon" class="i-moon" /><span data-theme-label>Light theme</span>
         </button>
       </div>
     </div>

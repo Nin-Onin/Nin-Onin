@@ -1,12 +1,11 @@
 /**
  * Starts the animated background after first paint, unless the visitor prefers reduced motion
- * or Save-Data (they keep the static artwork). Wires the footer Pause/Play control (remembered).
+ * or Save-Data (they keep the static artwork). Pauses with the footer's shared Pause animations control.
  */
 import type { Field, Rect } from './field';
+import { motion } from '../motion';
 
 const cv = document.querySelector<HTMLCanvasElement>('[data-fx]');
-const toggle = document.querySelector<HTMLButtonElement>('[data-bg-toggle]');
-const KEY = 'bg-paused';
 const reduce = matchMedia('(prefers-reduced-motion: reduce)');
 const saveData = Boolean((navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData);
 
@@ -33,12 +32,7 @@ if (cv && !reduce.matches && !saveData && document.documentElement.dataset.motio
 
 function init(createField: typeof import('./field').createField, canvas: HTMLCanvasElement) {
   const root = document.documentElement;
-  let paused = false;
-  try {
-    paused = localStorage.getItem(KEY) === '1';
-  } catch {
-    /* storage blocked */
-  }
+  const paused = motion.paused;
   const mode = () => (root.dataset.theme === 'light' ? 'light' : 'dark');
   const touch = matchMedia('(hover: none), (pointer: coarse)').matches;
 
@@ -119,26 +113,7 @@ function init(createField: typeof import('./field').createField, canvas: HTMLCan
   document.fonts?.ready.then(remeasure);
   addEventListener('scroll', () => field.nudge(), { passive: true });
 
-  const reflect = () => {
-    if (!toggle) return;
-    const label = toggle.querySelector('[data-bg-label]');
-    if (label) label.textContent = paused ? 'Play background' : 'Pause background';
-    toggle.querySelector('use')?.setAttribute('href', paused ? '#i-play' : '#i-pause');
-  };
-  if (toggle) {
-    toggle.hidden = false;
-    reflect();
-    toggle.addEventListener('click', () => {
-      paused = !paused;
-      try {
-        localStorage.setItem(KEY, paused ? '1' : '0');
-      } catch {
-        /* storage blocked */
-      }
-      field.set('paused', paused);
-      reflect();
-    });
-  }
+  const release = motion.use((p) => field.set('paused', p));
 
   reduce.addEventListener('change', (e) => {
     if (!e.matches) return;
@@ -146,6 +121,6 @@ function init(createField: typeof import('./field').createField, canvas: HTMLCan
     layoutWatch.disconnect();
     root.classList.remove('fx-on');
     root.dataset.motion = 'static';
-    if (toggle) toggle.hidden = true;
+    release();
   });
 }
