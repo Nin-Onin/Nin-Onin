@@ -15,7 +15,7 @@ const href = (id: string) => (isHome ? `#${id}` : `/#${id}`);
   <div class="wrap hdr-in">
     <a class="brand" href={isHome ? '#home' : '/'}>
       <svg aria-hidden="true" focusable="false"><use href="#logo"></use></svg>
-      <span class="brand-name">{site.name}</span>
+      <span class="sr-only">{site.name}, home</span>
     </a>
 
     <nav class="nav" aria-label="Main" data-nav>

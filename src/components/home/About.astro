@@ -1,72 +1,51 @@
 ---
 import { Image, getImage } from 'astro:assets';
 import Icon from '../Icon.astro';
-import portrait from '../../assets/people/portrait.jpg';
+import photo from '../../assets/people/outdoor.jpg';
 import vsu from '../../assets/logos/vsu.png';
-import { site, mailto } from '../../data/site';
+import { site } from '../../data/site';
 import { certificates } from '../../data/certificates';
-
-const profileLinks = [
-  { href: site.social.github, label: 'GitHub', icon: 'github' },
-  { href: site.social.linkedin, label: 'LinkedIn', icon: 'linkedin' },
-  { href: site.social.facebook, label: 'Facebook', icon: 'facebook' },
-  { href: mailto, label: 'Email', icon: 'mail' },
-];
 
 // Full-size versions for the lightbox.
 const full = await Promise.all(certificates.map((c) => getImage({ src: c.image, width: c.image.width, format: 'webp' })));
 ---
 
-<section class="sec" id="about" aria-labelledby="about-title">
+<section class="sec" id="about" aria-labelledby="about-kicker about-title">
   <div class="wrap">
-    <div class="about-grid">
-      <div class="card profile">
-        <div class="profile-photo">
+    <div class="about-top">
+      <div class="about-grid">
+        <div class="about-photo">
           <Image
-            src={portrait}
-            alt="Portrait of Niño Austria in a black suit and tie"
-            widths={[360, 480, 725]}
-            sizes="(min-width: 1100px) 330px, (min-width: 900px) 290px, (min-width: 460px) 370px, 86vw"
+            src={photo}
+            alt="Niño Austria sitting in tall grass on a hillside, wearing sunglasses and a light jacket"
+            widths={[360, 480, 720, 960]}
+            sizes="(min-width: 1160px) 405px, (min-width: 960px) 36vw, (min-width: 720px) 44vw, (min-width: 520px) 480px, 92vw"
           />
         </div>
-        <p class="profile-name">{site.name}</p>
-        <p class="profile-place mut"><Icon name="pin" />{site.venue}, {site.location}</p>
-        <ul class="profile-links">
-          {
-            profileLinks.map((l) => (
-              <li>
-                <a href={l.href} aria-label={l.label}>
-                  <Icon name={l.icon} />
-                </a>
-              </li>
-            ))
-          }
-        </ul>
-      </div>
-
-      <div class="bio">
-        <h2 id="about-title" class="about-title" data-guard>About me</h2>
-        <p data-guard>
-          I’m a Computer Science graduate specializing in <strong class="key">Software Development</strong> and
-          <strong class="key">AI/Machine Learning</strong> engineering. I build end-to-end applications and deploy intelligent systems that
-          solve real problems. I turn data-driven ideas into reliable, easy-to-use products, and you work with me directly from the first
-          message to handover.
-        </p>
-        <hr class="bio-rule" />
-        <h3 class="edu-label" data-guard>Education</h3>
-        <div class="card edu-card">
-          <div class="edu-head">
-            <span class="edu-logo"><Image src={vsu} alt="" widths={[48, 96, 144]} sizes="48px" /></span>
-            <div>
-              <p class="edu-school">{site.education.school}</p>
-              <p class="edu-degree mut">{site.education.degree}</p>
+        <div class="about-text">
+          <p id="about-kicker" class="about-kicker" data-guard>About me</p>
+          <h2 id="about-title" class="about-head" data-guard>
+            <span class="about-line">Curious like a <span class="accent-word">Researcher</span>,</span>
+            <span class="about-line">reliable like an <span class="accent-word">Engineer</span>.</span>
+          </h2>
+          <p class="about-copy" data-guard>
+            I’m a Computer Science graduate specializing in Software Development and AI/Machine Learning engineering. I build end-to-end
+            applications and deploy intelligent systems that solve real problems. I turn data-driven ideas into reliable, easy-to-use
+            products, and you work with me directly from the first message to handover.
+          </p>
+          <div class="about-edu" data-guard>
+            <h3 class="sr-only">Education</h3>
+            <div class="edu-row">
+              <p class="edu-school">
+                <span class="edu-logo"><Image src={vsu} alt="" widths={[48, 96, 144]} sizes="48px" /></span>
+                {site.education.school}
+              </p>
+              <ul class="edu-meta">
+                <li><Icon name="pin" /><span class="sr-only">Location: </span>{site.education.place}</li>
+                <li><Icon name="cap" /><span class="sr-only">Graduated: </span>{site.education.graduated}</li>
+              </ul>
             </div>
           </div>
-          <ul class="edu-meta mut">
-            <li><Icon name="pin" /><span class="sr-only">Campus: </span>{site.education.place}</li>
-            <li><Icon name="cap" /><span class="sr-only">Graduated: </span>{site.education.graduated}</li>
-          </ul>
-          <p class="edu-badge"><Icon name="check" />{site.education.credential}</p>
         </div>
       </div>
     </div>

@@ -91,6 +91,33 @@ Follows your about_reference.png.
 - **Tech stack:** removed from the page. The assistant still knows it. Certifications are unchanged.
 - **Spacing fix:** Astro's default setting dropped spaces at line breaks, so words ran together ("and" into "AI/Machine Learning", "Email" into the address on the Privacy page). `compressHTML: true` in `astro.config.mjs` keeps normal spacing.
 
+## Header and hero changes (5 December 2026)
+
+- **Header:** only the logo; the name is still read out by screen readers. The footer keeps the name.
+- **Headline font:** Bricolage Grotesque (large display cut, bold), matching font_style_references.png. It's self-hosted (22 KB, open licence in `public/fonts/`). "custom software" is picked out in yellow, like the coloured word in the reference; in light mode it's a yellow highlight behind dark text.
+- **Greeting card removed.** In its place, without a box: a short yellow line with "HI, I'M NIÑO", then "A freelance", the typed title in yellow and the "Let's talk" button. Location and time zone left the hero; they're still in About and Contact.
+- **Titles:** on their own line, so "AI/Machine Learning Engineer" now fits in full on phones too.
+
+## About redesign with outdoor photo; hero nudge (5 December 2026)
+
+Follows your mock-up (based on reference.png) and font_reference.png.
+
+- **Home:** the greeting block sits a little further right on desktop.
+- **Photo:** your new outdoor photo (copied to `src/assets/people/outdoor.jpg`; it carries no location data).
+- **Heading:** a yellow "ABOUT ME" label, then "Curious like a Researcher, reliable like an Engineer." in Bricolage Grotesque medium, with "Researcher" and "Engineer" in yellow (a yellow highlight in light mode). Capitals follow your written text; your mock-up image showed them lowercase.
+- **Bio:** plain text, no bold or yellow words.
+- **No "Let's connect" badge or resume button.**
+- **Level with the photo:** from 720px up, the type scales with the page and the photo takes the text's height, so they start and end together.
+- **Profile card removed** (name, location, social icons), as in the mock-up. Social links remain in Contact.
+- **Education** is now one band under the photo and text. Certifications are unchanged.
+- The label uses a darker amber in light mode, so it stays readable when bubbles pass behind it.
+
+## About: smaller bio, school on one row (5 December 2026)
+
+- **Bio:** smaller (about 17px on a desktop screen, 15px on phones).
+- **Education:** replaces the wide card with one row under a thin line, following your example: VSU logo and "Visayas State University", then the location and "July 2026". No card and no visible title; screen readers still hear "Education".
+- **Level with the photo:** the row ends at the bottom of the photo. The degree and the DICT badge left this section; the DICT certificate is still in Certifications.
+
 ## What staying on Vercel changes
 
 - **Plan.** You chose to stay on the free Hobby plan (4 December 2026). For the record, Vercel describes Hobby as for personal, non-commercial use and offers Pro (US$20 a month) for commercial sites. The code works the same on either plan.

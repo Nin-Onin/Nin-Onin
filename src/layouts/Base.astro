@@ -94,6 +94,7 @@ const umamiDomains = [base.host, 'oninaustria.vercel.app'].filter((v, i, a) => a
     <meta name="color-scheme" content="dark light" />
     <script is:inline set:html={themeInit} />
     <link rel="preload" href="/fonts/plus-jakarta-sans-var.woff2" as="font" type="font/woff2" crossorigin />
+    {Astro.url.pathname === '/' && <link rel="preload" href="/fonts/bricolage-grotesque-display-700.woff2" as="font" type="font/woff2" crossorigin />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />

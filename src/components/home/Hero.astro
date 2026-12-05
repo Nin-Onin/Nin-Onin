@@ -1,39 +1,27 @@
 ---
 import Icon from '../Icon.astro';
-import { site } from '../../data/site';
 import { promises } from '../../data/offer';
 
 const roles = ['Software Developer', 'AI/Machine Learning Engineer'];
-/** Typed on narrow cards, where the full title can't stay on one line at a readable size. */
-const shortRoles = ['Software Developer', 'AI/ML Engineer'];
 ---
 
 <section class="hero" id="home" aria-labelledby="hero-title">
   <div class="wrap hero-grid">
-    <h1 id="hero-title" class="tint" data-guard data-tint>I help small businesses and students get custom software, built end to end.</h1>
+    <h1 id="hero-title" class="tint" data-guard data-tint>I help small businesses and students get <span class="accent-word">custom software</span>, built end to end.</h1>
     <p class="hero-sup" data-guard>
       I design and build web apps, mobile apps and practical AI tools that replace scattered spreadsheets and manual work.
     </p>
     <hr class="hero-rule" />
-    <div class="card hero-card">
-      <p class="hero-hi">Hi, I’m Niño</p>
+    <div class="hero-intro" data-guard>
+      <p class="hero-hi">Hi, I’m Niño Austria</p>
       <p class="hero-role" data-typed-line>
-        <span class="sr-only">Freelance {roles.join(' and ')}</span>
-        <span aria-hidden="true">Freelance <span class="hero-role-word" data-typed data-words={roles.join('|')} data-short={shortRoles.join('|')}>{roles[0]}</span><span class="caret" data-caret hidden></span></span>
+        <span class="sr-only">A freelance {roles.join(' and ')}</span>
+        <span aria-hidden="true">
+          <span class="hero-role-pre">A freelance</span>
+          <span class="hero-role-line"><span class="hero-role-word" data-typed data-words={roles.join('|')}>{roles[0]}</span><span class="caret" data-caret hidden></span></span>
+        </span>
       </p>
-      <dl class="hero-facts">
-        <div>
-          <dt><Icon name="pin" /><span class="fact-label">Location</span></dt>
-          <dd>{site.location}</dd>
-        </div>
-        <div>
-          <dt><Icon name="clock" /><span class="fact-label">Time zone</span></dt>
-          <dd>{site.utcOffset} ({site.timezone})</dd>
-        </div>
-      </dl>
-      <div class="hero-card-foot">
-        <a class="btn" href="#contact" data-umami-event="cta_click" data-umami-event-where="hero">Let’s talk <Icon name="arrow" /></a>
-      </div>
+      <a class="btn" href="#contact" data-umami-event="cta_click" data-umami-event-where="hero">Let’s talk <Icon name="arrow" /></a>
     </div>
     <ul class="ticks" data-guard>
       {
