@@ -53,7 +53,6 @@
   --role-fg: #ffc93c;
   --role-bg: transparent;
   --kicker: #ffc93c;
-  --feat: #ffc93c;
   color-scheme: dark;
 }
 
@@ -75,7 +74,6 @@
   --role-fg: #0f172a;
   --role-bg: #ffc93c;
   --kicker: #8a5a00;
-  --feat: #8a5a00;
   color-scheme: light;
 }
 
@@ -99,7 +97,6 @@
     --role-fg: #0f172a;
     --role-bg: #ffc93c;
     --kicker: #8a5a00;
-    --feat: #8a5a00;
     color-scheme: light;
   }
 }
@@ -1011,12 +1008,6 @@ button {
 .pkg .btn-o {
   padding-inline: 16px;
   white-space: normal;
-}
-.pkg-feat {
-  border-color: var(--feat);
-  box-shadow:
-    0 0 0 1px var(--feat),
-    var(--sh);
 }
 @media (min-width: 768px) {
   .pkgs {

@@ -60,6 +60,10 @@ Approved on 4 December 2026 from the [plan](plan/index.html). Every decision sta
 - **Business website is highlighted** with an accent border, as in the example. It's emphasis only; the page doesn't call it "most popular", since there's no data for that.
 - **Light mode:** the audience labels and the highlight border use a dark amber (#8a5a00, 5.9:1 on white) instead of yellow, which stays off text and thin lines on light backgrounds.
 
+## Business website highlight removed (5 December 2026)
+
+At your request the accent border on the Business website card is gone, so all four package cards look the same. This replaces the "Business website is highlighted" point above.
+
 ## Updated prices; payment terms box removed (5 December 2026)
 
 These replace decisions 4 and 6 in the table above.

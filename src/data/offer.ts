@@ -7,8 +7,6 @@ export type Package = {
   title: string;
   audience: string;
   summary: string;
-  /** Drawn with an accent border. A visual emphasis only: the page makes no "most popular" claim. */
-  featured?: boolean;
 } & (
   | { from: number; timeline: string }
   /** No set price or timeline: the scope decides both. */
@@ -31,7 +29,6 @@ export const packages: Package[] = [
     summary: 'An inquiry form, basic SEO, maps and social links.',
     timeline: '1 to 2 months',
     from: 35000,
-    featured: true,
   },
   {
     key: 'system',
