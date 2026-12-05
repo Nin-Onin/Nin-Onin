@@ -13,6 +13,9 @@ const isDev = process.argv.includes('dev');
 export default defineConfig({
   site,
   output: 'static',
+  // Keep ordinary HTML spacing. Astro 7's default ('jsx') drops line breaks next to tags and
+  // {values}, which glued words together ("and" + a bold phrase, "Email" + a link).
+  compressHTML: true,
   // Static pages, plus two serverless endpoints (/api/inquiry, /api/chat) that opt out of prerendering.
   // staticHeaders sends each page's Content-Security-Policy as a real HTTP header on Vercel.
   adapter: vercel({ staticHeaders: true, maxDuration: 30 }),

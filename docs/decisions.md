@@ -80,6 +80,17 @@ These replace decisions 4 and 6 in the table above.
 - **Custom software** no longer publishes a starting price anywhere, including the assistant and the search-engine data.
 - **Payment terms box removed** from the home page. The terms themselves are unchanged: the deposit, revision and ownership answers stay in the home page FAQ, the Terms page (linked in the footer) keeps its payment sections, and the assistant still knows them. This relaxes decision 8's presentation, not its content.
 
+## About section redesign (5 December 2026)
+
+Follows your about_reference.png.
+
+- **Profile card:** your formal portrait, your name, "Cavite, Philippines", and links to GitHub, LinkedIn, Facebook and email. The reference shows Instagram, but the project has no Instagram link, so Facebook takes its place until you give one.
+- **Photos:** the graduation photo switcher is gone. The two graduation photos stay in `src/assets/people/`.
+- **Bio:** the heading shows as ABOUT ME and the text is your new wording. "Software Development" and "AI/Machine Learning" are bold and yellow; in light mode they're dark text on a yellow highlight, since yellow text is ruled out on light backgrounds. The thesis sentence with the 98.13% figure left the bio; the figure stays on the PhytoScan work card and case study.
+- **Education:** a card with your VSU logo, degree, place, graduation date and the DICT exam badge.
+- **Tech stack:** removed from the page. The assistant still knows it. Certifications are unchanged.
+- **Spacing fix:** Astro's default setting dropped spaces at line breaks, so words ran together ("and" into "AI/Machine Learning", "Email" into the address on the Privacy page). `compressHTML: true` in `astro.config.mjs` keeps normal spacing.
+
 ## What staying on Vercel changes
 
 - **Plan.** You chose to stay on the free Hobby plan (4 December 2026). For the record, Vercel describes Hobby as for personal, non-commercial use and offers Pro (US$20 a month) for commercial sites. The code works the same on either plan.

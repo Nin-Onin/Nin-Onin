@@ -42,13 +42,11 @@ const icon = { demo: 'download', repo: 'external', paper: 'external', data: 'ext
                   data-umami-event-where={main.kind === 'contact' ? `work-${p.slug}` : undefined}
                 >
                   <Icon name={icon[main.kind]} />
-                  {main.label}
-                  <span class="sr-only">: {p.name}</span>
+                  <span>{main.label}<span class="sr-only">: {p.name}</span></span>
                 </a>
                 {p.caseStudy && (
                   <a class="btn-o btn-sm" href={`/works/${p.slug}`}>
-                    Case study <Icon name="arrow" />
-                    <span class="sr-only">: {p.name}</span>
+                    Case study <Icon name="arrow" /><span class="sr-only">: {p.name}</span>
                   </a>
                 )}
               </div>

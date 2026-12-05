@@ -1,16 +1,16 @@
 ---
 import { Image, getImage } from 'astro:assets';
 import Icon from '../Icon.astro';
-import BrandIcon from '../BrandIcon.astro';
-import grad1 from '../../assets/people/graduation-1.jpg';
-import grad2 from '../../assets/people/graduation-2.jpg';
-import { site } from '../../data/site';
-import { stack } from '../../data/stack';
+import portrait from '../../assets/people/portrait.jpg';
+import vsu from '../../assets/logos/vsu.png';
+import { site, mailto } from '../../data/site';
 import { certificates } from '../../data/certificates';
 
-const photos = [
-  { src: grad1, alt: 'Niño Austria in his Visayas State University toga, smiling and holding his graduation cap' },
-  { src: grad2, alt: 'Niño Austria in his toga and graduation cap' },
+const profileLinks = [
+  { href: site.social.github, label: 'GitHub', icon: 'github' },
+  { href: site.social.linkedin, label: 'LinkedIn', icon: 'linkedin' },
+  { href: site.social.facebook, label: 'Facebook', icon: 'facebook' },
+  { href: mailto, label: 'Email', icon: 'mail' },
 ];
 
 // Full-size versions for the lightbox.
@@ -20,70 +20,53 @@ const full = await Promise.all(certificates.map((c) => getImage({ src: c.image, 
 <section class="sec" id="about" aria-labelledby="about-title">
   <div class="wrap">
     <div class="about-grid">
-      <div>
-        <div class="switch" data-carousel data-wrap>
-          <div class="switch-track" data-track tabindex="0" role="group" aria-label="Graduation photos. Use the arrow keys or the buttons to switch.">
-            {
-              photos.map((p, i) => (
-                <figure class="switch-slide" aria-label={`Photo ${i + 1} of ${photos.length}`}>
-                  <Image src={p.src} alt={p.alt} widths={[360, 480, 720, 920]} sizes="(min-width: 900px) 440px, 92vw" />
-                </figure>
-              ))
-            }
-          </div>
-          <button class="icon-btn switch-next-over" type="button" data-next tabindex="-1" aria-hidden="true"><Icon name="next" /></button>
-          <div class="switch-ctl">
-            <p class="count" aria-live="polite"><span data-count>1</span> of {photos.length}</p>
-            <div class="pair">
-              <button class="icon-btn" type="button" data-prev aria-label="Previous photo"><Icon name="prev" /></button>
-              <button class="icon-btn" type="button" data-next aria-label="Next photo"><Icon name="next" /></button>
-            </div>
-          </div>
+      <div class="card profile">
+        <div class="profile-photo">
+          <Image
+            src={portrait}
+            alt="Portrait of Niño Austria in a black suit and tie"
+            widths={[360, 480, 725]}
+            sizes="(min-width: 1100px) 330px, (min-width: 900px) 290px, (min-width: 460px) 370px, 86vw"
+          />
         </div>
-        <p class="edu" data-guard>{site.education.school} · {site.education.degree} · {site.education.place}</p>
-        <p class="cred" data-guard>
-          <span class="ck"><Icon name="check" /></span>
-          {site.education.credential}
-        </p>
+        <p class="profile-name">{site.name}</p>
+        <p class="profile-place mut"><Icon name="pin" />{site.venue}, {site.location}</p>
+        <ul class="profile-links">
+          {
+            profileLinks.map((l) => (
+              <li>
+                <a href={l.href} aria-label={l.label}>
+                  <Icon name={l.icon} />
+                </a>
+              </li>
+            ))
+          }
+        </ul>
       </div>
 
       <div class="bio">
-        <h2 id="about-title" data-guard>About me</h2>
-        <div data-guard>
-          <p>
-            I’m a Computer Science graduate specializing in software development and AI/machine learning engineering. I build
-            end-to-end applications and deploy intelligent systems that solve real problems.
-          </p>
-          <p>
-            My thesis put a leaf-disease model on an offline Android phone at 98.13% accuracy. I turn data-driven ideas into reliable,
-            easy-to-use products, and you work with me directly, from the first message to handover.
-          </p>
-        </div>
-
-        <div class="stack">
-          {
-            stack.map((g) => (
-              <div>
-                <h3 data-guard>{g.group}</h3>
-                <ul class="chips">
-                  {g.items.map((it) => (
-                    <li>
-                      {it.icon ? (
-                        <span class="chip-ic">
-                          <BrandIcon slug={it.icon} />
-                        </span>
-                      ) : (
-                        <span class="chip-ic chip-tile" aria-hidden="true">
-                          {'tile' in it ? it.tile : ''}
-                        </span>
-                      )}
-                      {it.name}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))
-          }
+        <h2 id="about-title" class="about-title" data-guard>About me</h2>
+        <p data-guard>
+          I’m a Computer Science graduate specializing in <strong class="key">Software Development</strong> and
+          <strong class="key">AI/Machine Learning</strong> engineering. I build end-to-end applications and deploy intelligent systems that
+          solve real problems. I turn data-driven ideas into reliable, easy-to-use products, and you work with me directly from the first
+          message to handover.
+        </p>
+        <hr class="bio-rule" />
+        <h3 class="edu-label" data-guard>Education</h3>
+        <div class="card edu-card">
+          <div class="edu-head">
+            <span class="edu-logo"><Image src={vsu} alt="" widths={[48, 96, 144]} sizes="48px" /></span>
+            <div>
+              <p class="edu-school">{site.education.school}</p>
+              <p class="edu-degree mut">{site.education.degree}</p>
+            </div>
+          </div>
+          <ul class="edu-meta mut">
+            <li><Icon name="pin" /><span class="sr-only">Campus: </span>{site.education.place}</li>
+            <li><Icon name="cap" /><span class="sr-only">Graduated: </span>{site.education.graduated}</li>
+          </ul>
+          <p class="edu-badge"><Icon name="check" />{site.education.credential}</p>
         </div>
       </div>
     </div>

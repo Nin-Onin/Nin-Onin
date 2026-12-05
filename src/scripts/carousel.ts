@@ -1,6 +1,6 @@
 /**
- * One-at-a-time viewers (graduation photos, certificates): a native swipeable scroller with
- * visible Previous/Next buttons, arrow keys and an announced "1 of N" counter.
+ * The one-at-a-time certificate viewer: a native swipeable scroller with visible Previous/Next
+ * buttons, arrow keys and an announced "1 of N" counter.
  */
 export {};
 
@@ -11,12 +11,10 @@ for (const root of document.querySelectorAll<HTMLElement>('[data-carousel]')) {
   if (!track) continue;
   const slides = [...track.children] as HTMLElement[];
   const count = root.querySelector<HTMLElement>('[data-count]');
-  const wrap = root.hasAttribute('data-wrap');
   let index = 0;
 
   const show = (i: number) => {
-    const n = slides.length;
-    index = wrap ? (i + n) % n : Math.max(0, Math.min(n - 1, i));
+    index = Math.max(0, Math.min(slides.length - 1, i));
     track.scrollTo({ left: slides[index].offsetLeft - slides[0].offsetLeft, behavior: reduce.matches ? 'auto' : 'smooth' });
     sync();
   };
@@ -24,10 +22,8 @@ for (const root of document.querySelectorAll<HTMLElement>('[data-carousel]')) {
     slides.forEach((s, i) => s.setAttribute('aria-hidden', String(i !== index)));
     slides.forEach((s, i) => s.querySelectorAll<HTMLElement>('a, button').forEach((c) => (c.tabIndex = i === index ? 0 : -1)));
     if (count) count.textContent = String(index + 1);
-    if (!wrap) {
-      root.querySelectorAll<HTMLButtonElement>('[data-prev]').forEach((b) => (b.disabled = index === 0));
-      root.querySelectorAll<HTMLButtonElement>('[data-next]').forEach((b) => (b.disabled = index === slides.length - 1));
-    }
+    root.querySelectorAll<HTMLButtonElement>('[data-prev]').forEach((b) => (b.disabled = index === 0));
+    root.querySelectorAll<HTMLButtonElement>('[data-next]').forEach((b) => (b.disabled = index === slides.length - 1));
   };
 
   root.querySelectorAll('[data-prev]').forEach((b) => b.addEventListener('click', () => show(index - 1)));
