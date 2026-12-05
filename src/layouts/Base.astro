@@ -61,7 +61,9 @@ const jsonLd = structuredData
             '@type': 'Offer',
             name: p.title,
             description: p.summary,
-            priceSpecification: { '@type': 'PriceSpecification', minPrice: p.from, priceCurrency: 'PHP' },
+            ...(p.from !== undefined && {
+              priceSpecification: { '@type': 'PriceSpecification', minPrice: p.from, priceCurrency: 'PHP' },
+            }),
           })),
         },
         {

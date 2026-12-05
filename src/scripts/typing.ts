@@ -1,7 +1,8 @@
 /**
- * "Freelance [Software Developer | AI/Machine Learning Engineer]": each title is typed, held and
- * erased in turn. It stops with the footer's Pause control, off screen and in hidden tabs, and it
- * stays still for visitors who prefer reduced motion. Screen readers get the full sentence once.
+ * "Freelance [Software Developer | AI/Machine Learning Engineer]" on one line: each title is typed,
+ * held and erased in turn. Narrow cards use the shorter titles, so the line never wraps. It stops with
+ * the footer's Pause control, off screen and in hidden tabs, and stays still for visitors who prefer
+ * reduced motion. Screen readers get the full sentence once.
  */
 import { motion } from './motion';
 
@@ -9,29 +10,30 @@ const el = document.querySelector<HTMLElement>('[data-typed]');
 const caret = document.querySelector<HTMLElement>('[data-caret]');
 const line = el?.closest<HTMLElement>('[data-typed-line]');
 
+/** Card width below which the short titles are used; matches the container query in global.css. */
+const NARROW = 364;
+
 if (el && line) {
-  const words = (el.dataset.words ?? '').split('|').filter(Boolean);
+  const full = (el.dataset.words ?? '').split('|').filter(Boolean);
+  const short = (el.dataset.short ?? '').split('|').filter(Boolean);
+  const pick = () => (short.length === full.length && line.clientWidth <= NARROW ? short : full);
+  let words = pick();
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
 
   if (words.length < 2 || reduce.matches) {
-    el.textContent = words.join(' & ') || (el.textContent ?? '');
+    // No animation: show both titles, the second on its own line.
+    line.dataset.static = '';
+    const show = () => (el.textContent = words.join('\n& '));
+    show();
+    addEventListener(
+      'resize',
+      () => {
+        words = pick();
+        show();
+      },
+      { passive: true },
+    );
   } else {
-    // Reserve the height of the longest title, so wrapping never moves the content below.
-    const reserve = () => {
-      const shown = el.textContent;
-      line.style.minHeight = '';
-      let tallest = 0;
-      for (const w of words) {
-        el.textContent = w;
-        tallest = Math.max(tallest, line.offsetHeight);
-      }
-      el.textContent = shown;
-      line.style.minHeight = `${tallest}px`;
-    };
-    reserve();
-    addEventListener('resize', reserve, { passive: true });
-    document.fonts?.ready.then(reserve);
-
     let word = 0;
     let pos = words[0].length;
     let erasing = true;
@@ -89,6 +91,17 @@ if (el && line) {
       if (caret) caret.hidden = true;
     };
 
+    addEventListener(
+      'resize',
+      () => {
+        const next = pick();
+        if (next === words) return;
+        words = next;
+        pos = erasing ? words[word].length : Math.min(pos, words[word].length);
+        show();
+      },
+      { passive: true },
+    );
     motion.use((p) => {
       paused = p;
       sync();

@@ -12,12 +12,10 @@ import { steps } from '../../data/offer';
       {
         steps.map((s, i) => (
           <li class="card step">
-            <h3>
-              <span class="num" aria-hidden="true">
-                {i + 1}
-              </span>
-              {s.title}
-            </h3>
+            <span class="num" aria-hidden="true">
+              {i + 1}
+            </span>
+            <h3>{s.title}</h3>
             <p class="mut">{s.text}</p>
           </li>
         ))

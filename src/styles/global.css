@@ -49,6 +49,11 @@
   --ok: #6ce9a6;
   --hdr-bg: rgb(11 16 32 / 0.97);
   --sh: 0 1px 2px rgb(0 0 0 / 0.3), 0 3px 6px rgb(0 0 0 / 0.22);
+  --glint: rgb(255 201 60 / 0.85);
+  --role-fg: #ffc93c;
+  --role-bg: transparent;
+  --kicker: #ffc93c;
+  --feat: #ffc93c;
   color-scheme: dark;
 }
 
@@ -66,6 +71,11 @@
   --ok: #067647;
   --hdr-bg: rgb(248 250 252 / 0.97);
   --sh: 0 1px 2px rgb(15 23 42 / 0.07), 0 3px 6px rgb(15 23 42 / 0.06);
+  --glint: transparent;
+  --role-fg: #0f172a;
+  --role-bg: #ffc93c;
+  --kicker: #8a5a00;
+  --feat: #8a5a00;
   color-scheme: light;
 }
 
@@ -85,6 +95,11 @@
     --ok: #067647;
     --hdr-bg: rgb(248 250 252 / 0.97);
     --sh: 0 1px 2px rgb(15 23 42 / 0.07), 0 3px 6px rgb(15 23 42 / 0.06);
+    --glint: transparent;
+    --role-fg: #0f172a;
+    --role-bg: #ffc93c;
+    --kicker: #8a5a00;
+    --feat: #8a5a00;
     color-scheme: light;
   }
 }
@@ -244,9 +259,6 @@ button {
 }
 .sec {
   padding-block: var(--sec);
-  /* Off-screen sections skip style, layout and paint until they come near the viewport. */
-  content-visibility: auto;
-  contain-intrinsic-size: auto 1000px;
 }
 .sec-head {
   margin-bottom: clamp(24px, 4vw, 48px);
@@ -608,14 +620,14 @@ button {
 
 /* ---------- hero ---------- */
 .hero {
-  padding-block: clamp(32px, 6vw, 96px) var(--sec);
+  padding-block: clamp(20px, 6vw, 96px) var(--sec);
 }
 .hero-grid {
   display: grid;
   align-items: start;
 }
 .hero h1 {
-  margin-bottom: 16px;
+  margin-bottom: 12px;
   max-width: 18ch;
 }
 /* Smaller, and the solid colour that 80% opacity gives, so it never blends into bright bubbles. */
@@ -626,22 +638,155 @@ button {
   max-width: 46ch;
   margin: 0;
 }
-.hero-side {
-  margin-top: 28px;
+/* Line between the supporting text and the ✓ list. */
+.hero-rule {
+  width: 100%;
+  margin: 14px 0 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+}
+/* The greeting card: solid surface, a gold glint on its top edge (dark theme only).
+   Type inside scales with the card's own width, so the role always fits one line. */
+.hero-card {
+  container-type: inline-size;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  margin-top: 14px;
+  padding: 14px;
+}
+.hero-card::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: 24px;
+  right: 24px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--glint), transparent);
 }
 .hero-hi {
-  margin: 0 0 6px;
-  font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.5rem);
+  margin: 0 0 4px;
+  font-size: clamp(1.5rem, 9cqi, 2.25rem);
   font-weight: 800;
-  line-height: 1.1;
-  letter-spacing: 0.03em;
+  line-height: 1.15;
+  letter-spacing: 0.01em;
   text-transform: uppercase;
+  white-space: nowrap;
 }
+/* 19.8 and 15.2 are the measured widths, in ems, of the longest full and short lines. */
 .hero-role {
-  margin: 0 0 24px;
-  font-size: clamp(1rem, 0.9rem + 0.45vw, 1.375rem);
+  margin: 0;
+  font-size: clamp(1rem, calc((100cqi - 8px) / 19.8), 1.25rem);
+  font-weight: 700;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+@container (max-width: 364px) {
+  .hero-role {
+    font-size: clamp(1rem, calc((100cqi - 8px) / 15.2), 1.25rem);
+  }
+}
+.hero-role[data-static] {
+  white-space: normal;
+}
+.hero-role[data-static] .hero-role-word {
+  white-space: pre-line;
+}
+.hero-role-word {
+  padding: 0 0.15em;
+  border-radius: 4px;
+  color: var(--role-fg);
+  background: var(--role-bg);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.hero-role-word:empty {
+  padding: 0;
+}
+.hero-facts {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  margin: 16px 0;
+}
+.hero-facts > div + div {
+  margin-left: 16px;
+  padding-left: 16px;
+  border-left: 1px solid var(--line);
+}
+.hero-facts dt {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--mut);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+.hero-facts dd {
+  margin: 4px 0 0;
+  font-size: 1rem;
   font-weight: 600;
   line-height: 1.4;
+}
+.hero-facts .i {
+  width: 1rem;
+  height: 1rem;
+}
+/* Narrow cards: one compact row per fact; the labels stay available to screen readers. */
+@container (max-width: 379px) {
+  .hero-facts {
+    grid-template-columns: 1fr;
+    row-gap: 4px;
+    margin: 10px 0;
+  }
+  .hero-facts > div {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .hero-facts > div + div {
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  .hero-facts dt {
+    color: var(--mut);
+  }
+  .hero-facts .fact-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+  .hero-facts dd {
+    margin: 0;
+    font-size: 1rem;
+  }
+}
+.hero-card-foot {
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+@media (min-width: 600px) {
+  .hero-rule,
+  .ticks {
+    max-width: 640px;
+  }
+  .hero-card {
+    max-width: 480px;
+    padding: 24px;
+  }
+  .hero-hi {
+    margin-bottom: 6px;
+  }
+  .hero-card-foot {
+    padding-top: 16px;
+  }
+  .hero-card .btn {
+    width: 100%;
+  }
 }
 .caret {
   display: inline-block;
@@ -668,12 +813,13 @@ button {
 .ticks {
   list-style: none;
   padding: 0;
-  margin: 28px 0 0;
+  margin: 20px 0 0;
   display: grid;
   gap: 10px;
 }
 .ticks li {
   display: flex;
+  text-wrap: pretty;
   gap: 12px;
   align-items: flex-start;
   margin: 0;
@@ -693,89 +839,88 @@ button {
   width: 13px;
   height: 13px;
 }
-/* Desktop: headline, supporting line and ticks on the left; greeting, title and button on the right.
-   Phones keep the source order, so the button stays on the first screen. */
-@media (min-width: 900px) {
+/* Desktop: headline, supporting line, a line and the ticks on the left; the greeting card on the right,
+   centred beside them. Phones keep the source order (card right after the line),
+   so its button stays on the first screen. */
+@media (min-width: 1000px) {
   .hero-grid {
-    grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.85fr);
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.9fr);
     grid-template-areas:
-      'head side'
-      'sup side'
-      'ticks side';
-    column-gap: 56px;
+      'head card'
+      'sup card'
+      'rule card'
+      'ticks .';
+    column-gap: 48px;
   }
   .hero h1 {
     grid-area: head;
+    margin-bottom: 16px;
+    font-size: clamp(2.25rem, 1.25rem + 3.4vw, 3.25rem);
   }
   .hero-sup {
     grid-area: sup;
   }
+  .hero-rule {
+    grid-area: rule;
+    max-width: none;
+    margin-top: 24px;
+  }
   .ticks {
     grid-area: ticks;
+    max-width: none;
   }
-  .hero-side {
-    grid-area: side;
+  .hero-card {
+    grid-area: card;
     align-self: center;
+    justify-self: end;
+    width: 100%;
+    max-width: 440px;
     margin-top: 0;
+    padding: clamp(20px, 2vw, 24px);
   }
 }
 
 /* ---------- home sections ---------- */
-.proof {
-  display: grid;
-  gap: 20px;
-}
-.proof .card {
-  display: flex;
-  flex-direction: column;
-}
-.proof h3 {
-  margin: 16px 0 8px;
-}
-.proof p {
-  margin-bottom: 16px;
-}
-.proof .more {
-  margin-top: auto;
-  align-self: flex-start;
-}
-@media (min-width: 768px) {
-  .proof {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
+/* How I work: numbered cards; on wide screens a line joins the numbers, showing in the gaps between cards. */
 .steps {
+  --dot: 40px;
+  position: relative;
   list-style: none;
   padding: 0;
   margin: 0;
   display: grid;
-  gap: 16px;
-  counter-reset: step;
+  gap: 20px;
 }
 .steps li {
   margin: 0;
 }
+.step {
+  position: relative;
+}
 .step h3 {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 8px;
+  margin: 16px 0 8px;
+  font-size: 1.125rem;
 }
 .step p {
   margin: 0;
+  font-size: 0.9375rem;
 }
+/* Also numbers the contact form's questions, at the 32px default. */
 .num {
   flex: none;
   display: inline-grid;
   place-items: center;
-  width: 32px;
-  height: 32px;
+  width: var(--dot, 32px);
+  height: var(--dot, 32px);
   border-radius: 50%;
   background: var(--ac);
   color: var(--on-ac);
   font-weight: 800;
   font-size: 0.9375rem;
   letter-spacing: 0;
+}
+.step .num {
+  font-size: 1rem;
 }
 @media (min-width: 640px) {
   .steps {
@@ -785,8 +930,19 @@ button {
 @media (min-width: 1100px) {
   .steps {
     grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px;
+  }
+  .steps::before {
+    content: '';
+    position: absolute;
+    left: 24px;
+    right: 24px;
+    top: calc(24px + var(--dot) / 2);
+    height: 1px;
+    background: var(--bd);
   }
 }
+/* Packages: audience label, title and summary on top; timeline, price and the button in a footer row. */
 .pkgs {
   display: grid;
   gap: 20px;
@@ -795,59 +951,90 @@ button {
   display: flex;
   flex-direction: column;
 }
-.pkg h3 {
-  margin-bottom: 4px;
-}
-.pkg .aud {
+.pkg hgroup {
   margin-bottom: 12px;
 }
+.pkg .aud {
+  margin: 0 0 8px;
+  color: var(--kicker);
+  font-size: 0.8125rem;
+  font-weight: 800;
+  line-height: 1.4;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.pkg h3 {
+  margin: 0;
+  font-size: clamp(1.375rem, 1.2rem + 0.5vw, 1.625rem);
+}
+.pkg-sum {
+  margin: 0 0 24px;
+}
+.pkg-foot {
+  margin-top: auto;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+}
+/* Takes the room beside the button; the button wraps below when there isn't 11rem left for this. */
+.pkg-cost {
+  flex: 1 1 11rem;
+}
 .pkg .meta {
-  margin: 8px 0 0;
-  font-size: 0.9375rem;
+  margin: 0 0 4px;
+  font-size: 0.875rem;
 }
 .price {
-  margin: 16px 0;
-  font-size: 1.75rem;
+  margin: 0;
+  font-size: clamp(1.75rem, 1.5rem + 0.8vw, 2.25rem);
   font-weight: 800;
   line-height: 1.1;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.02em;
   white-space: nowrap;
+}
+.price-open {
+  font-size: clamp(1.25rem, 1.15rem + 0.35vw, 1.375rem);
+  line-height: 1.25;
+  white-space: normal;
+  text-wrap: balance;
 }
 .price small {
   font-size: 0.9375rem;
   font-weight: 600;
+  letter-spacing: 0;
   color: var(--mut);
 }
 .pkg .btn-o {
-  margin-top: auto;
-  align-self: flex-start;
+  padding-inline: 16px;
   white-space: normal;
+}
+.pkg-feat {
+  border-color: var(--feat);
+  box-shadow:
+    0 0 0 1px var(--feat),
+    var(--sh);
 }
 @media (min-width: 768px) {
   .pkgs {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+  }
+}
+@media (min-width: 1024px) {
+  .pkg {
+    padding: 28px;
   }
 }
 .fees {
-  margin: 24px 0 0;
+  margin: 28px 0 0;
   max-width: none;
   font-weight: 600;
-}
-.terms {
-  margin-top: 32px;
-}
-.terms ul {
-  margin: 0;
-  display: grid;
-  gap: 8px 32px;
-}
-.terms li {
-  margin: 0;
-}
-@media (min-width: 900px) {
-  .terms ul {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
+  text-align: center;
+  text-wrap: balance;
 }
 
 /* ---------- about ---------- */

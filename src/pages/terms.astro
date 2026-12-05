@@ -4,7 +4,7 @@ import { site, mailto } from '../data/site';
 import { fees, paymentTerms } from '../data/offer';
 import { peso } from '../lib/format';
 
-const updated = '4 December 2026';
+const updated = '5 December 2026';
 ---
 
 <Base title={`Terms · ${site.name}`} description="The terms I work under: quotes, payments, revisions, ownership, support and governing law.">
@@ -27,7 +27,7 @@ const updated = '4 December 2026';
         <ul>
           {paymentTerms.filter((t) => /deposit|GCash/.test(t)).map((t) => <li>{t}</li>)}
           <li>Minimum project fee: {peso(fees.minimum)}.</li>
-          <li>Rush delivery (deadline under {fees.rushUnderWeeks} weeks): +{fees.rushPercent}%.</li>
+          <li>Rush delivery (deadline under {fees.rushUnderWeeks} weeks): any rush fee is set in your written quote.</li>
           <li>Clients outside the Philippines are quoted in US dollars.</li>
         </ul>
 

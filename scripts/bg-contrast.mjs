@@ -99,7 +99,6 @@ for (const theme of ['dark', 'light']) {
     await page.waitForFunction(() => document.documentElement.classList.contains('fx-on'), null, { timeout: 15000 });
     await page.waitForTimeout(800);
 
-    // Off-screen sections report an estimated height until rendered, so re-read the height as we go.
     const height = () => page.evaluate(() => document.documentElement.scrollHeight);
     let frames = 0;
     let worst = { ratio: Infinity, at: '' };

@@ -17,17 +17,18 @@ const failures = [];
 const consoleErrors = [];
 
 async function audit(page, label) {
-  // Render every section first, as after scrolling through the page. Otherwise axe can measure a
-  // content-visibility section in the instant before it is laid out and read the wrong background.
-  await page.evaluate(async () => {
-    document.querySelectorAll('.sec').forEach((s) => (s.style.contentVisibility = 'visible'));
-    await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
-  });
+  // Paint one frame first. Right after load, Chrome can report stale (black) computed colours inside
+  // a container-query box until it renders, even though what it paints is correct.
+  await page.screenshot({ clip: { x: 0, y: 0, width: 1, height: 1 } });
   await page.addScriptTag({ url: `${site.url}/__axe.js` });
   const result = await page.evaluate(async (tags) => {
     // eslint-disable-next-line no-undef
     const r = await axe.run(document, { runOnly: { type: 'tag', values: tags }, resultTypes: ['violations'] });
-    return r.violations.map((v) => ({ id: v.id, impact: v.impact, help: v.help, nodes: v.nodes.slice(0, 3).map((n) => n.target.join(' ')) }));
+    const detail = (n) => {
+      const d = n.any[0]?.data;
+      return d?.fgColor ? ` (${d.fgColor} on ${d.bgColor}, ${d.contrastRatio}:1)` : '';
+    };
+    return r.violations.map((v) => ({ id: v.id, impact: v.impact, help: v.help, nodes: v.nodes.slice(0, 3).map((n) => n.target.join(' ') + detail(n)) }));
   }, TAGS);
   for (const v of result) failures.push(`${label}: [${v.impact}] ${v.id} (${v.help}) at ${v.nodes.join(' | ')}`);
 }

@@ -9,6 +9,7 @@ export const site = {
   /** Province for the governing-law clause in the Terms. */
   venue: 'Cavite',
   timezone: 'Asia/Manila',
+  utcOffset: 'UTC +8',
   hours: {
     days: 'Monday to Friday',
     open: '7:00 AM',

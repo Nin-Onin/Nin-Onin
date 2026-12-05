@@ -33,11 +33,15 @@ export function buildKnowledge(): string {
 
   h('Packages ("from" prices in Philippine pesos; every project gets its own written quote)');
   for (const p of packages) {
-    out.push(`- ${p.title}: from ${peso(p.from)}. ${p.audience}. ${p.summary} Typical timeline: ${p.timeline}.`);
+    const terms =
+      p.from !== undefined
+        ? { price: `from ${peso(p.from)}`, time: `Typical timeline: ${p.timeline}.` }
+        : { price: `no set price. ${p.price}`, time: `${p.scope}: the timeline depends on it.` };
+    out.push(`- ${p.title}: ${terms.price}. ${p.audience}. ${p.summary} ${terms.time}`);
   }
   out.push(
     `- Minimum project fee: ${peso(fees.minimum)}.`,
-    `- Rush delivery (deadline under ${fees.rushUnderWeeks} weeks): +${fees.rushPercent}%.`,
+    `- Rush delivery (deadline under ${fees.rushUnderWeeks} weeks): any rush fee is set in the written quote.`,
     `- ${fees.abroad}`,
     '- Mobile apps and AI or machine-learning tools are quoted as custom software.',
   );

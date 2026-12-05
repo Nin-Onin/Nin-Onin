@@ -1,6 +1,6 @@
 ---
 import Icon from '../Icon.astro';
-import { packages, fees, paymentTerms } from '../../data/offer';
+import { packages, fees } from '../../data/offer';
 import { peso } from '../../lib/format';
 ---
 
@@ -13,38 +13,43 @@ import { peso } from '../../lib/format';
     <div class="pkgs">
       {
         packages.map((p) => (
-          <article class="card pkg">
-            <h3>{p.title}</h3>
-            <p class="aud mut">{p.audience}</p>
-            <p>{p.summary}</p>
-            <p class="meta mut">Typical timeline: {p.timeline}</p>
-            <p class="price">
-              {peso(p.from)} <small>and up</small>
-            </p>
-            <a
-              class="btn-o"
-              href={`/?type=${p.key}#contact`}
-              data-preselect={p.key}
-              data-umami-event="cta_click"
-              data-umami-event-where={`package-${p.key}`}
-            >
-              Ask about this package <Icon name="arrow" />
-              <span class="sr-only">: {p.title}</span>
-            </a>
+          <article class={p.featured ? 'card pkg pkg-feat' : 'card pkg'}>
+            <hgroup>
+              <p class="aud">{p.audience}</p>
+              <h3>{p.title}</h3>
+            </hgroup>
+            <p class="pkg-sum mut">{p.summary}</p>
+            <div class="pkg-foot">
+              {p.from !== undefined ? (
+                <div class="pkg-cost">
+                  <p class="meta mut">Typical timeline: {p.timeline}</p>
+                  <p class="price">
+                    {peso(p.from)} <small>and up</small>
+                  </p>
+                </div>
+              ) : (
+                <div class="pkg-cost">
+                  <p class="meta mut">{p.scope}</p>
+                  <p class="price price-open">{p.price}</p>
+                </div>
+              )}
+              <a
+                class="btn-o"
+                href={`/?type=${p.key}#contact`}
+                data-preselect={p.key}
+                data-umami-event="cta_click"
+                data-umami-event-where={`package-${p.key}`}
+              >
+                Ask about this package <Icon name="arrow" />
+                <span class="sr-only">: {p.title}</span>
+              </a>
+            </div>
           </article>
         ))
       }
     </div>
     <p class="fees" data-guard>
-      Minimum project fee {peso(fees.minimum)} · Rush delivery (deadline under {fees.rushUnderWeeks} weeks) +{fees.rushPercent}% ·
-      {fees.abroad}
+      Minimum project fee {peso(fees.minimum)} · Rush delivery (deadline under {fees.rushUnderWeeks} weeks) · {fees.abroad}
     </p>
-
-    <div class="card terms">
-      <h3>Payment terms</h3>
-      <ul>
-        {paymentTerms.map((t) => <li>{t}</li>)}
-      </ul>
-    </div>
   </div>
 </section>

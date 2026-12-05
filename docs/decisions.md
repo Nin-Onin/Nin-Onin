@@ -36,6 +36,46 @@ Approved on 4 December 2026 from the [plan](plan/index.html). Every decision sta
 - **Hero, right column:** the profile photo is gone. In its place: "Hi, I'm Niño", then "Freelance" followed by "Software Developer" and "AI/Machine Learning Engineer" typing in turn, then "See my work". On phones this block sits right after the supporting line, so the button stays on the first screen at 360×640.
 - **Pause control:** the typing loops for more than 5 seconds, so WCAG 2.2.2 requires a way to stop it. The footer button is now "Pause animations" and stops both the typing and the background. Visitors who prefer reduced motion see both titles, still. Screen readers hear "Freelance Software Developer and AI/Machine Learning Engineer" once.
 
+## Further changes (5 December 2026)
+
+- **Line:** a thin separator sits below the supporting line, above the ✓ list.
+- **Greeting card:** "Hi, I'm Niño", then "Freelance" with the titles typing underneath, Philippines and UTC +8 (Asia/Manila), a divider and the button. On desktop it sits to the right of the headline; on phones it follows the line. The thin gold line on its top edge shows in dark mode only, since thin yellow lines are ruled out on light backgrounds.
+- **Button:** "Let's talk" replaces "See my work" and goes to Contact.
+- **Fixed:** in-page links (header, footer, buttons, `/#contact`) landed far from their sections. The cause was a rendering shortcut (`content-visibility`) added for speed; it has been removed.
+
+## Greeting card redesign (5 December 2026)
+
+- **One line:** "Freelance" and the typed title now always share one line. Where the card is narrow (most phones), the second title types as "AI/ML Engineer", because "AI/Machine Learning Engineer" would only fit at about 15px there.
+- **Yellow title:** yellow text on the dark card. In light mode it's dark text on a yellow highlight, since yellow text is ruled out on light backgrounds.
+- **Bigger type:** greeting up to 44px on desktop (30px on phones), title about 22–24px (19px on a 360px phone), location row 18px (16px on phones).
+- **Structure:** greeting, title, then Location and Time zone as two labelled columns (two compact rows on phones), a divider and a full-width "Let's talk" button (compact on phones, so the assistant button doesn't cover it). On desktop the card runs from the headline down to the divider line; two columns start at 1000px.
+- With animations turned off, both titles show on two still lines.
+
+## Home sections redesign (5 December 2026)
+
+- **Smaller greeting card.** Same content and order, smaller type: greeting up to 36px, title up to 20px, location row 16px, 24px padding. On desktop the card is at most 440px wide and sits centred beside the headline instead of stretching down to the line; on tablets it's at most 480px.
+- **Recent work removed** from the home page. The three projects are still on the Works section and their case-study pages.
+- **How I work** follows your example: four cards, each with a numbered yellow circle on top, the title and a short description. On wide screens a thin line joins the numbers, showing in the gaps between cards. Two columns on tablets, one on phones.
+- **Packages and prices** follows your example: an uppercase audience label above each title, the description, then a divider and a footer row with the timeline, the price ("and up") and the "Ask about this package" button. On narrow cards the button moves under the price.
+- **Business website is highlighted** with an accent border, as in the example. It's emphasis only; the page doesn't call it "most popular", since there's no data for that.
+- **Light mode:** the audience labels and the highlight border use a dark amber (#8a5a00, 5.9:1 on white) instead of yellow, which stays off text and thin lines on light backgrounds.
+
+## Updated prices; payment terms box removed (5 December 2026)
+
+These replace decisions 4 and 6 in the table above.
+
+| Package | Price | Timeline |
+|---|---|---|
+| Personal portfolio website | ₱3,000 and up | 1 to 3 weeks |
+| Business website | ₱35,000 and up | 1 to 2 months |
+| Custom software | Negotiable based on requirements | Custom scope |
+| Capstone and thesis systems | ₱25,000 and up | 1 month and up |
+
+- **Minimum project fee:** ₱3,000.
+- **Rush delivery:** the +25% figure is gone. The line under the packages reads as you wrote it. The Terms page and the assistant say any rush fee is set in the written quote.
+- **Custom software** no longer publishes a starting price anywhere, including the assistant and the search-engine data.
+- **Payment terms box removed** from the home page. The terms themselves are unchanged: the deposit, revision and ownership answers stay in the home page FAQ, the Terms page (linked in the footer) keeps its payment sections, and the assistant still knows them. This relaxes decision 8's presentation, not its content.
+
 ## What staying on Vercel changes
 
 - **Plan.** You chose to stay on the free Hobby plan (4 December 2026). For the record, Vercel describes Hobby as for personal, non-commercial use and offers Pro (US$20 a month) for commercial sites. The code works the same on either plan.
